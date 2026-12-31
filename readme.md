@@ -14,9 +14,9 @@
 
 ### 🧠 &nbsp;About Me
 
-AI & Data Science undergraduate at **Galgotias University** building production-grade systems at the intersection of **computer vision, machine learning, and scalable web architecture**.
+AI & Data Science undergraduate at **Galgotias University** building end-to-end systems at the intersection of **computer vision, machine learning, and full-stack web engineering**.
 
-I don't just prototype — I ship. From real-time facial recognition engines to AI-powered civic platforms, every project I build goes from concept to deployment.
+Focused on taking ideas from prototype to production—from real-time facial recognition engines to AI-powered civic and quantitative platforms.
 
 ```
 🔬 Currently: Advancing systems design + full-stack web
@@ -168,43 +168,27 @@ Full-stack quantitative research and analytics platform built on Next.js with Ty
 
 <table>
 <tr>
-<td valign="top" width="25%">
+<td valign="top" width="50%">
 
-**Languages**
+**Languages & Frontend**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
-
-</td>
-<td valign="top" width="25%">
-
-**Frontend**
-
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwind-css&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 
 </td>
-<td valign="top" width="25%">
+<td valign="top" width="50%">
 
-**Backend & Cloud**
+**Backend, Cloud & AI**
 
-![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=node.js&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=node.js&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
 ![Google Cloud](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=google-cloud&logoColor=white)
-![Azure](https://img.shields.io/badge/Azure-0089D6?style=flat-square&logo=microsoftazure&logoColor=white)
-
-</td>
-<td valign="top" width="25%">
-
-**AI & Data**
-
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/sklearn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
@@ -215,18 +199,13 @@ Full-stack quantitative research and analytics platform built on Next.js with Ty
 <tr>
 <td colspan="2" valign="top">
 
-**Databases** &nbsp;
-![Postgres](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+**Databases & Tooling** &nbsp;
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-
-</td>
-<td colspan="2" valign="top">
-
-**Tools** &nbsp;
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visual-studio-code&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
 </td>
@@ -236,48 +215,18 @@ Full-stack quantitative research and analytics platform built on Next.js with Ty
 <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/divider.svg?v=4" width="100%" alt=""/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- GITHUB ANALYTICS & ACTIVITY -->
+<!-- CONTRIBUTION SNAKE & TOP LANGUAGES -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
-## 📊 &nbsp;GitHub Analytics
+## 🐍 &nbsp;Activity & Languages
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=ParthK0&bg_color=0f172a&color=94a3b8&line=38bdf8&point=818cf8&area=true&area_color=38bdf820&hide_border=false&border_color=1e293b&custom_title=Contribution%20Timeline" width="95%" alt="Contribution Graph"/>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/ocean.svg" alt="Contribution Snake" width="95%"/>
 
-</div>
-
-<br/>
-
-<div align="center">
+<br/><br/>
 
 <img width="42%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ParthK0&theme=dark&border_radius=12&hide_border=false&border_color=1e293b&layout=compact&title_color=f8fafc&text_color=94a3b8&bg_color=0f172a" alt="Top Languages"/>
-
-</div>
-
-<br/>
-
-<div align="center">
-
-<img src="https://github-profile-trophies.vercel.app/?username=ParthK0&theme=onedark&no-frame=true&no-bg=true&margin-w=6&column=7" alt="Trophies"/>
-
-</div>
-
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/divider.svg?v=4" width="100%" alt=""/>
-
-<!-- ═══════════════════════════════════════════════════════════ -->
-<!-- CONTRIBUTION SNAKE -->
-<!-- ═══════════════════════════════════════════════════════════ -->
-
-<div align="center">
-
-### 🐍 &nbsp;Contribution Snake
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ParthK0/ParthK0/output/ocean.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ParthK0/ParthK0/output/ocean.svg"/>
-  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/ocean.svg" alt="Contribution Snake" width="95%"/>
-</picture>
 
 </div>
 
@@ -289,13 +238,6 @@ Full-stack quantitative research and analytics platform built on Next.js with Ty
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/footer.svg?v=5" width="100%" alt="Code. Coffee. Chaos. Repeat." />
-</p>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>&nbsp;
-  <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/Email-6366F1?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>&nbsp;
-  <a href="https://github.com/ParthK0"><img src="https://img.shields.io/badge/GitHub-0F172A?style=flat-square&logo=github&logoColor=white" alt="GitHub"/></a>&nbsp;
-  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/Let's_Connect!-0D9488?style=flat-square&logo=google-chrome&logoColor=white" alt="Connect"/></a>
 </p>
 
 <div align="center">
