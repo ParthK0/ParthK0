@@ -3,7 +3,7 @@
 <!-- ═══════════════════════════════════════════════════════════ -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/banner.svg" width="100%" alt="Parth Khowal" />
+  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/banner.svg?v=2" width="100%" alt="Parth Khowal" />
 </p>
 
 <!-- Section Quick-Jump Navigation -->
