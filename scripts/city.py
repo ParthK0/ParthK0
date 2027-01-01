@@ -195,7 +195,7 @@ open(out.replace("city.svg", "index.html"), "w").write(
     '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
     f'<title>{user} | 3D Contribution City</title><style>body{{margin:0;background:#0D1117}}svg{{width:100%;min-width:900px;height:auto}}'
     '.b:hover{filter:brightness(1.8);cursor:pointer}p{font:16px sans-serif;text-align:center}a{cursor:pointer}p a{color:#F0ABFC}</style>'
-    '<p><a href="3d.html">Fly around in 3D</a></p>' + svg)
+    '<p><a href="3d.html" target="_blank" rel="noopener noreferrer">Fly around in 3D</a></p>' + svg)
 
 data = dict(user=user, sky=sky, guests=guests,
             days=[[(d - start).days // 7, (d - start).days % 7, str(d), days[d], round(height(days[d]) / 8, 2)] for d in dates],
