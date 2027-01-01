@@ -47,9 +47,10 @@ jobs:
             git push origin main
           fi
 
-      - name: Rebuild Storm City SVG & 3D Data
+      - name: Rebuild Storm City SVG, 3D Data & Profile Assets
         run: |
           python scripts/build_city.py --username "${{ github.repository_owner }}" --out-dir dist
+          python scripts/build_profile.py --username "${{ github.repository_owner }}" --city-data dist/city-data.json --out-dir dist
           cp web/index.html dist/index.html
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

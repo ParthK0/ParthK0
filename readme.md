@@ -1,254 +1,206 @@
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- EDITORIAL MASTHEAD BANNER -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
 <p align="center">
-  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/hero.svg?v=5" width="100%" alt="Parth Khowal" /></a>
+  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/banner.svg" width="100%" alt="Parth Khowal — AI & Data Science, Computer Vision, Full-Stack Systems" /></a>
+</p>
+
+<!-- Section Quick-Jump Navigation -->
+<p align="center">
+  <a href="#01--profile"><img src="https://img.shields.io/badge/01_PROFILE-1A1A25?style=flat-square&labelColor=0F0F15" alt="01 Profile"/></a>&nbsp;
+  <a href="#02--telemetry"><img src="https://img.shields.io/badge/02_TELEMETRY-1A1A25?style=flat-square&labelColor=0F0F15" alt="02 Telemetry"/></a>&nbsp;
+  <a href="#03--storm-city"><img src="https://img.shields.io/badge/03_STORM_CITY-E2536F?style=flat-square&labelColor=0F0F15" alt="03 Storm City"/></a>&nbsp;
+  <a href="#04--selected-work"><img src="https://img.shields.io/badge/04_WORK-1A1A25?style=flat-square&labelColor=0F0F15" alt="04 Work"/></a>&nbsp;
+  <a href="#05--tech-stack"><img src="https://img.shields.io/badge/05_STACK-1A1A25?style=flat-square&labelColor=0F0F15" alt="05 Stack"/></a>&nbsp;
+  <a href="#06--dispatch"><img src="https://img.shields.io/badge/06_DISPATCH-1A1A25?style=flat-square&labelColor=0F0F15" alt="06 Dispatch"/></a>
 </p>
 
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- ABOUT & QUICK STATS -->
+<!-- 01 / PROFILE -->
 <!-- ═══════════════════════════════════════════════════════════ -->
+
+<a id="01--profile"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-01.svg" width="100%" alt="01 Profile"/>
+
+<br/>
 
 <table>
 <tr>
-<td width="55%" valign="top">
+<td width="58%" valign="top">
 
-### 🧠 &nbsp;About Me
+AI &amp; Data Science undergraduate at **Galgotias University** building end-to-end systems at the intersection of **computer vision, machine learning, and full-stack web engineering**.
 
-AI & Data Science undergraduate at **Galgotias University** building end-to-end systems at the intersection of **computer vision, machine learning, and full-stack web engineering**.
-
-Focused on taking ideas from prototype to production—from real-time facial recognition engines to AI-powered civic and quantitative platforms.
-
-```
-🔬 Currently: Advancing systems design + full-stack web
-🎯 Focus:     Computer Vision · Intelligent Systems
-📍 Location:  India
-```
+Focused on taking ideas from prototype to deployment — from real-time facial recognition engines to AI-powered civic and quantitative platforms.
 
 <br/>
 
-<a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>&nbsp;
-<a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/Email-6366F1?style=flat-square&logo=gmail&logoColor=white" alt="Email"/></a>&nbsp;
-<a href="https://leetcode.com/u/pk1662005/"><img src="https://img.shields.io/badge/LeetCode-0284C7?style=flat-square&logo=leetcode&logoColor=white" alt="LeetCode"/></a>&nbsp;
-<a href="https://instagram.com/parthkhowal222"><img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"/></a>
+<a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LINKEDIN-1A1A25?style=flat-square&logo=linkedin&logoColor=DDDCE8" alt="LinkedIn"/></a>&nbsp;
+<a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1A1A25?style=flat-square&logo=gmail&logoColor=DDDCE8" alt="Email"/></a>&nbsp;
+<a href="https://leetcode.com/u/pk1662005/"><img src="https://img.shields.io/badge/LEETCODE-1A1A25?style=flat-square&logo=leetcode&logoColor=DDDCE8" alt="LeetCode"/></a>&nbsp;
+<a href="https://instagram.com/parthkhowal222"><img src="https://img.shields.io/badge/INSTAGRAM-1A1A25?style=flat-square&logo=instagram&logoColor=DDDCE8" alt="Instagram"/></a>
 
 </td>
-<td width="45%" valign="top">
+<td width="42%" valign="top">
 
-### ⚡ &nbsp;Quick Stats
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=ParthK0&show_icons=true&icon_color=38bdf8&title_color=f8fafc&text_color=94a3b8&bg_color=0f172a&border_color=1e293b&border_radius=12&include_all_commits=true&count_private=true" width="100%" alt="GitHub Stats"/>
-
-<img src="https://streak-stats.demolab.com?user=ParthK0&theme=dark&hide_border=false&border_radius=12&ring=38bdf8&fire=818cf8&currStreakLabel=38bdf8&sideLabels=818cf8&dates=94a3b8&currStreakNum=f8fafc&sideNums=f8fafc&background=0f172a&border=1e293b" width="100%" alt="GitHub Streak"/>
-
-</div>
-
-</td>
-</tr>
-</table>
-
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/divider.svg?v=4" width="100%" alt=""/>
-
-<!-- ═══════════════════════════════════════════════════════════ -->
-<!-- FEATURED PROJECTS -->
-<!-- ═══════════════════════════════════════════════════════════ -->
-
-## 🚀 &nbsp;Featured Projects
-
-<table>
-<tr>
-<td width="33%" valign="top">
-
-<div align="center">
-
-#### 🔬 AetherFace
-
-**Smart Attendance System**
-
-<br/>
-
-`Java` `OpenCV` `FaceNet` `MySQL` `WebRTC`
-
-</div>
-
-<br/>
-
-Real-time facial recognition attendance platform using DNN-based face detection (SSD 300×300) and FaceNet embeddings. Features a web dashboard with live WebRTC camera streaming, student registration, and analytics.
-
-<br/>
-
-<div align="center">
-
-[![Repo](https://img.shields.io/badge/View_Repo-0F172A?style=flat-square&logo=github&logoColor=white)](https://github.com/ParthK0/FaceRecognitionJavaFX)
-
-</div>
-
-</td>
-<td width="33%" valign="top">
-
-<div align="center">
-
-#### 🗳️ ElectIQ
-
-**AI Election Learning Platform**
-
-<br/>
-
-`React 19` `Gemini AI` `Firebase` `Zod` `Playwright`
-
-</div>
-
-<br/>
-
-SaaS platform educating voters across 6+ nations. Integrated Google Gemini AI assistant with voice synthesis, Zod-validated server-side endpoints, Firestore security rules, and CI/CD pipelines. 85%+ test coverage.
-
-<br/>
-
-<div align="center">
-
-[![Repo](https://img.shields.io/badge/View_Repo-0F172A?style=flat-square&logo=github&logoColor=white)](https://github.com/ParthK0/election)
-
-</div>
-
-</td>
-<td width="33%" valign="top">
-
-<div align="center">
-
-#### ⚗️ QuantaCraft
-
-**Quantitative Research Platform**
-
-<br/>
-
-`Next.js` `TypeScript` `Tailwind` `Vercel`
-
-</div>
-
-<br/>
-
-Full-stack quantitative research and analytics platform built on Next.js with TypeScript. Features real-time data visualization, bundle-analyzed performance optimization, and production Vercel deployment.
-
-<br/>
-
-<div align="center">
-
-[![Repo](https://img.shields.io/badge/View_Repo-0F172A?style=flat-square&logo=github&logoColor=white)](https://github.com/ParthK0/Quantacraft)
-[![Live](https://img.shields.io/badge/Live_Demo-2563EB?style=flat-square&logo=vercel&logoColor=white)](https://quantacraft.vercel.app)
-
-</div>
+| Field | Value |
+| :--- | :--- |
+| **Role** | AI &amp; Systems Developer |
+| **Education** | B.Tech AI &amp; DS, Galgotias Univ. |
+| **Focus** | Computer Vision · Intelligent Web |
+| **Currently** | Systems Design · Full-Stack |
+| **Location** | India |
 
 </td>
 </tr>
 </table>
 
 <br/>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 02 / TELEMETRY -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<a id="02--telemetry"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-02.svg" width="100%" alt="02 Telemetry"/>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/stats.svg" width="100%" alt="GitHub Telemetry Spec Sheet — contributions, streak, 12-week velocity, and primary languages" />
+</p>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 03 / STORM CITY -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<a id="03--storm-city"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-03.svg" width="100%" alt="03 Storm City"/>
+
+<p align="center">
+  <a href="https://parthk0.github.io/ParthK0/"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/city.svg" width="100%" alt="Storm City — 365-day contribution skyline with live deployment weather" /></a>
+</p>
+
+<p align="center">
+  <a href="https://parthk0.github.io/ParthK0/"><img src="https://img.shields.io/badge/EXPLORE_IN_3D-1A1A25?style=flat-square&logo=three.js&logoColor=F2F1F7" alt="Explore in 3D"/></a>&nbsp;
+  <a href="https://github.com/ParthK0/ParthK0/issues/new?title=%5BSTRIKE%5D+Strike+the+City&labels=strike-city&body=Optional+date+(YYYY-MM-DD)+to+strike%3A+"><img src="https://img.shields.io/badge/STRIKE_THE_CITY-E2536F?style=flat-square&logo=github&logoColor=0F0F15" alt="Strike the City"/></a>
+</p>
+
+<p align="center">
+  <sub>Click the skyline to orbit all 365+ towers in 3D WebGL, or open an issue to drop lightning on a tower and pin your <code>@username</code>.</sub>
+</p>
+
+<br/>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- 04 / SELECTED WORK -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<a id="04--selected-work"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-04.svg" width="100%" alt="04 Selected Work"/>
+
+<table>
+<tr>
+<td width="33.3%" align="center" valign="top">
+  <a href="https://github.com/ParthK0/FaceRecognitionJavaFX"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-01.svg" width="100%" alt="01 AetherFace"/></a>
+  <br/>
+  <a href="https://github.com/ParthK0/FaceRecognitionJavaFX"><img src="https://img.shields.io/badge/SOURCE-1A1A25?style=flat-square&logo=github&logoColor=DDDCE8" alt="AetherFace Source"/></a>
+</td>
+<td width="33.3%" align="center" valign="top">
+  <a href="https://github.com/ParthK0/election"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-02.svg" width="100%" alt="02 ElectIQ"/></a>
+  <br/>
+  <a href="https://github.com/ParthK0/election"><img src="https://img.shields.io/badge/SOURCE-1A1A25?style=flat-square&logo=github&logoColor=DDDCE8" alt="ElectIQ Source"/></a>
+</td>
+<td width="33.3%" align="center" valign="top">
+  <a href="https://github.com/ParthK0/Quantacraft"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-03.svg" width="100%" alt="03 QuantaCraft"/></a>
+  <br/>
+  <a href="https://github.com/ParthK0/Quantacraft"><img src="https://img.shields.io/badge/SOURCE-1A1A25?style=flat-square&logo=github&logoColor=DDDCE8" alt="QuantaCraft Source"/></a>&nbsp;
+  <a href="https://quantacraft.vercel.app"><img src="https://img.shields.io/badge/LIVE-E2536F?style=flat-square&logo=vercel&logoColor=0F0F15" alt="QuantaCraft Live"/></a>
+</td>
+</tr>
+</table>
 
 <details>
-<summary><b>📂 &nbsp;More Projects</b></summary>
+<summary><b>MORE PROJECTS &nbsp;—&nbsp; 4 ADDITIONAL REPOSITORIES</b></summary>
 <br/>
 
-| Project | Description | Stack |
-|---------|-------------|-------|
-| [**Forged Tracker**](https://github.com/ParthK0/forged-tracker) | Production-grade productivity platform with PIN-auth, Zod validation, 8 life-area categories | `Next.js` `SQLite` `Vercel` |
+| Project | Summary | Stack |
+| :--- | :--- | :--- |
+| [**Forged Tracker**](https://github.com/ParthK0/forged-tracker) | Productivity platform with PIN-auth, Zod validation, and 8 life-area categories | `Next.js` `SQLite` `Vercel` |
 | [**AlphaForge**](https://github.com/ParthK0/AlphaForge) | Python-based quantitative research and analysis toolkit | `Python` `NumPy` `Pandas` |
 | [**Ground Control**](https://github.com/ParthK0/Ground-control-) | Project quality tracking dashboard with glassmorphic UI | `TypeScript` `React` |
 | [**CrisisFlow**](https://github.com/ParthK0/crisisflow) | Crisis management and emergency response coordination system | `Python` |
 
 </details>
 
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/divider.svg?v=4" width="100%" alt=""/>
+<br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- TECH STACK -->
+<!-- 05 / TECH STACK -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
-## 🛠️ &nbsp;Tech Stack
+<a id="05--tech-stack"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-05.svg" width="100%" alt="05 Tech Stack"/>
 
 <table>
 <tr>
-<td valign="top" width="50%">
+<td width="25%" valign="top">
 
-**Languages & Frontend**
+**01 / CORE**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwind-css&logoColor=white)
+`Python`  `Java`
+`TypeScript`  `JavaScript`
 
 </td>
-<td valign="top" width="50%">
+<td width="25%" valign="top">
 
-**Backend, Cloud & AI**
+**02 / VISION &amp; ML**
 
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=node.js&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Google Cloud](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=google-cloud&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/sklearn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+`OpenCV`  `FaceNet`
+`scikit-learn`  `NumPy`
+`Pandas`  `Gemini AI`
 
 </td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
+<td width="25%" valign="top">
 
-**Databases & Tooling** &nbsp;
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+**03 / WEB &amp; API**
+
+`React 19`  `Next.js`
+`Tailwind CSS`  `FastAPI`
+`Node.js`  `WebRTC`  `Zod`
+
+</td>
+<td width="25%" valign="top">
+
+**04 / DATA &amp; OPS**
+
+`PostgreSQL`  `MySQL`
+`SQLite`  `Firebase`
+`GCP`  `GitHub Actions`
+`Playwright`  `Vercel`
 
 </td>
 </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/divider.svg?v=4" width="100%" alt=""/>
-
-<!-- ═══════════════════════════════════════════════════════════ -->
-<!-- STORM CITY & TOP LANGUAGES -->
-<!-- ═══════════════════════════════════════════════════════════ -->
-
-## ⚡ &nbsp;Storm City
-
-<div align="center">
-
-<a href="https://parthk0.github.io/ParthK0/"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/city.svg" alt="Storm City - 365-day GitHub contribution skyline with deployment weather" width="100%"/></a>
-
-<br/>
-
-<a href="https://parthk0.github.io/ParthK0/"><img src="https://img.shields.io/badge/Explore_in_3D-1A1A25?style=flat-square&logo=three.js&logoColor=white" alt="Explore in 3D"/></a>&nbsp;
-<a href="https://github.com/ParthK0/ParthK0/issues/new?title=%5BSTRIKE%5D+Strike+the+City&labels=strike-city&body=Optional+date+(YYYY-MM-DD)+to+strike%3A+"><img src="https://img.shields.io/badge/Strike_the_City-E2536F?style=flat-square&logo=github&logoColor=white" alt="Strike the City"/></a>
-
-<sub>Click the city to orbit it in 3D, or open an issue to drop lightning on a tower and pin your <code>@username</code>.</sub>
-
-<br/><br/>
-
-<img width="42%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ParthK0&theme=dark&border_radius=12&hide_border=false&border_color=1e293b&layout=compact&title_color=f8fafc&text_color=94a3b8&bg_color=0f172a" alt="Top Languages"/>
-
-</div>
-
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- FOOTER -->
+<!-- 06 / DISPATCH -->
 <!-- ═══════════════════════════════════════════════════════════ -->
+
+<a id="06--dispatch"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-06.svg" width="100%" alt="06 Dispatch"/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/footer.svg?v=5" width="100%" alt="Code. Coffee. Chaos. Repeat." />
+  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/receipt.svg" width="100%" alt="Live Commit Dispatch Receipt" />
 </p>
 
-<div align="center">
-
-<img src="https://komarev.com/ghpvc/?username=ParthK0&label=Profile%20Views&color=0284c7&style=flat-square" alt="Profile Views"/>
-
-</div>
+<p align="center">
+  <a href="https://github.com/ParthK0"><img src="https://img.shields.io/badge/PARTHK0-1A1A25?style=flat-square&labelColor=0F0F15" alt="ParthK0"/></a>&nbsp;
+  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LINKEDIN-1A1A25?style=flat-square&logo=linkedin&logoColor=DDDCE8" alt="LinkedIn"/></a>&nbsp;
+  <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1A1A25?style=flat-square&logo=gmail&logoColor=DDDCE8" alt="Email"/></a>&nbsp;
+  <img src="https://komarev.com/ghpvc/?username=ParthK0&label=VIEWS&color=1A1A25&labelColor=E2536F&style=flat-square" alt="Profile Views"/>
+</p>
