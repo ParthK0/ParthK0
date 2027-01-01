@@ -39,8 +39,7 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 
 <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LINKEDIN-1C1830?style=flat-square&logo=linkedin&logoColor=D8CCF5" alt="LinkedIn"/></a>&nbsp;
 <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1C1830?style=flat-square&logo=gmail&logoColor=D8CCF5" alt="Email"/></a>&nbsp;
-<a href="https://leetcode.com/u/pk1662005/"><img src="https://img.shields.io/badge/LEETCODE-1C1830?style=flat-square&logo=leetcode&logoColor=D8CCF5" alt="LeetCode"/></a>&nbsp;
-<a href="https://instagram.com/parthkhowal222"><img src="https://img.shields.io/badge/INSTAGRAM-1C1830?style=flat-square&logo=instagram&logoColor=D8CCF5" alt="Instagram"/></a>
+<a href="https://leetcode.com/u/pk1662005/"><img src="https://img.shields.io/badge/LEETCODE-1C1830?style=flat-square&logo=leetcode&logoColor=D8CCF5" alt="LeetCode"/></a>
 
 </td>
 <td width="42%" valign="top">
