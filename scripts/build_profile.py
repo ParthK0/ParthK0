@@ -203,28 +203,28 @@ def svg_wrap(w: int, h: int, label: str, body: str, extra_style: str = "") -> st
 # ---------------------------------------------------------------------------
 
 def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) -> str:
-    W, H = 1200, 168
+    W, H = 1200, 192
     parts = [
-        f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["bg"]}"/>',
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
-        # Centered animated name block in the same Storm City UI
+        f'<rect x="0" y="0" width="{W}" height="{H}" rx="12" fill="{P["panel"]}"/>',
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
+        # Centered large animated name matching Storm City UI
         f'<g class="name-reveal">',
-        f'  <text x="{W / 2:.0f}" y="98" text-anchor="middle" class="sans" font-weight="900" font-size="62" fill="{P["text"]}" letter-spacing="0.06em">PARTH KHOWAL</text>',
+        f'  <text x="{W / 2:.0f}" y="114" text-anchor="middle" class="sans" font-weight="900" font-size="88" fill="{P["text"]}" letter-spacing="0.04em">PARTH KHOWAL</text>',
         f'</g>',
-        f'<line class="rule-reveal" x1="460" y1="122" x2="740" y2="122" stroke="{P["accent"]}" stroke-width="2"/>',
+        f'<line class="rule-reveal" x1="390" y1="142" x2="810" y2="142" stroke="{P["accent"]}" stroke-width="2.5"/>',
     ]
 
     extra_css = (
         "  @keyframes nameIn {\n"
-        "    0% { opacity: 0; transform: translateY(10px); letter-spacing: 0.14em; }\n"
-        "    100% { opacity: 1; transform: translateY(0px); letter-spacing: 0.06em; }\n"
+        "    0% { opacity: 0; transform: translateY(12px); letter-spacing: 0.1em; }\n"
+        "    100% { opacity: 1; transform: translateY(0px); letter-spacing: 0.04em; }\n"
         "  }\n"
         "  @keyframes ruleIn {\n"
         "    0% { opacity: 0; transform: scaleX(0); }\n"
         "    100% { opacity: 1; transform: scaleX(1); }\n"
         "  }\n"
-        "  .name-reveal { animation: nameIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }\n"
-        "  .rule-reveal { transform-box: fill-box; transform-origin: center; animation: ruleIn 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }\n"
+        "  .name-reveal { animation: nameIn 1.0s cubic-bezier(0.22, 1, 0.36, 1) forwards; }\n"
+        "  .rule-reveal { transform-box: fill-box; transform-origin: center; animation: ruleIn 0.85s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }\n"
     )
     return svg_wrap(W, H, f"{username} Profile Banner", "\n".join(parts), extra_css)
 

@@ -102,7 +102,7 @@ I'm a full-stack developer intern at **MSKard Business Solutions** and an AI &am
   <sub>Every tower is a day of my GitHub year. Lightning hits the busiest day, the red beacon marks the latest, and opening an issue titled <code>Add my car</code> puts your car on the road. Rebuilt every 6 hours.</sub>
 </p>
 
-<details>
+<details open>
 <summary><b>TELEMETRY &nbsp;—&nbsp; WEEKLY ACTIVITY &amp; PRIMARY LANGUAGES</b></summary>
 <br/>
 
