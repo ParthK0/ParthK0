@@ -23,6 +23,7 @@ import html
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -134,6 +135,52 @@ def fetch_github_meta(username: str, token: str | None, offline: bool = False) -
     return meta
 
 
+def fetch_project_statuses(token: str | None, offline: bool = False) -> dict[str, tuple[str, bool]]:
+    """Fetch real CI / live HTTP status for featured projects (no hardcoded text)."""
+    defaults = {
+        "aetherface": ("STATUS N/A", False),
+        "electiq": ("STATUS N/A", False),
+        "quantacraft": ("STATUS N/A", False),
+    }
+    if offline:
+        return defaults
+
+    def check_ci(repo: str) -> tuple[str, bool]:
+        try:
+            data = _api_get(f"https://api.github.com/repos/{repo}/actions/runs?per_page=1", token)
+            runs = data.get("workflow_runs") or []
+            if not runs:
+                return ("NO CI", False)
+            run = runs[0]
+            if run.get("status") != "completed":
+                return ("CI RUNNING", False)
+            concl = (run.get("conclusion") or "").lower()
+            if concl == "success":
+                return ("CI PASS", False)
+            if concl in {"failure", "timed_out", "action_required"}:
+                return ("CI FAIL", True)
+            return (concl.upper()[:11] or "CI IDLE", False)
+        except Exception:
+            return ("CI N/A", False)
+
+    def check_site(url: str) -> tuple[str, bool]:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=8) as r:
+                code = getattr(r, "status", 200)
+                return (f"LIVE {code}", not (200 <= code < 400))
+        except urllib.error.HTTPError as e:
+            return (f"DOWN {e.code}", True)
+        except Exception:
+            return ("SITE DOWN", True)
+
+    return {
+        "aetherface": check_ci("ParthK0/FaceRecognitionJavaFX"),
+        "electiq": check_ci("ParthK0/election"),
+        "quantacraft": check_site("https://quantacraft.vercel.app"),
+    }
+
+
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
 
@@ -174,8 +221,8 @@ def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) ->
         f'<text x="36" y="144" class="mono" font-size="13" fill="{P["ash"]}" letter-spacing="0.1em">AI &amp; DATA SCIENCE  ·  COMPUTER VISION  ·  FULL-STACK SYSTEMS</text>',
         # Bottom compact telemetry line inside banner
         f'<line x1="34" y1="170" x2="770" y2="170" stroke="{P["border"]}" stroke-width="1"/>',
-        f'<text x="34" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">YEARLY COMMITS</text>',
-        f'<text x="150" y="194" class="mono" font-size="10.5" font-weight="700" fill="{P["text"]}">{stats["total"]:,}</text>',
+        f'<text x="34" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">CONTRIBUTIONS</text>',
+        f'<text x="142" y="194" class="mono" font-size="10.5" font-weight="700" fill="{P["text"]}">{stats["total"]:,}</text>',
         f'<text x="218" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">STREAK</text>',
         f'<text x="275" y="194" class="mono" font-size="10.5" font-weight="700" fill="{P["text"]}">{stats["longest_streak"]}D MAX</text>',
         f'<text x="348" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">REPOS</text>',
@@ -253,7 +300,7 @@ def render_stats_sheet(days: list[dict[str, Any]], stats: dict[str, Any], meta: 
 
     # Left column: 4 crisp metric tiles (2x2)
     tiles = [
-        ("TOTAL COMMITS", f'{stats["total"]:,}', "LAST 365 DAYS", P["text"]),
+        ("CONTRIBUTIONS", f'{stats["total"]:,}', "LAST 365 DAYS", P["text"]),
         ("LONGEST STREAK", f'{stats["longest_streak"]}D', f'{stats["active_days"]} ACTIVE DAYS', P["text"]),
         ("CURRENT STREAK", f'{stats["current_streak"]}D', f'LATEST {stats["latest_date"]}', P["silver"]),
         ("BIGGEST DAY", f'{stats["peak_count"]}', stats["peak_label"], P["accent"]),
@@ -353,16 +400,18 @@ def render_project_card(
     status: str,
     accent: bool,
     diagram: str,
+    status_alert: bool = False,
 ) -> str:
     W, H = 384, 212
     bar_col = P["accent"] if accent else P["silver"]
+    status_col = P["beacon"] if status_alert else P["dim"]
     parts = [
         f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["panel"]}"/>',
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
         f'<rect x="0" y="0" width="{W}" height="3" fill="{bar_col}"/>',
         # Index + status
         f'<text x="18" y="26" class="mono" font-size="9.5" font-weight="700" fill="{bar_col}" letter-spacing="0.1em">{esc(num)}</text>',
-        f'<text x="{W - 18}" y="26" text-anchor="end" class="mono" font-size="8.6" fill="{P["dim"]}" letter-spacing="0.08em">{esc(status)}</text>',
+        f'<text x="{W - 18}" y="26" text-anchor="end" class="mono" font-size="8.6" font-weight="700" fill="{status_col}" letter-spacing="0.08em">{esc(status)}</text>',
         f'<line x1="18" y1="36" x2="{W - 18}" y2="36" stroke="{P["border"]}" stroke-width="1"/>',
         # Title + mini geometric icon box on right
         f'<text x="18" y="64" class="sans" font-size="21" font-weight="800" fill="{P["text"]}" letter-spacing="0.01em">{esc(title)}</text>',
@@ -387,7 +436,7 @@ def render_project_card(
     return svg_wrap(W, H, f"{num} {title}", "\n".join(parts))
 
 
-def render_project_cards() -> dict[str, str]:
+def render_project_cards(statuses: dict[str, tuple[str, bool]]) -> dict[str, str]:
     # Bespoke solid flat mini-diagrams (x: 292..366, y: 46..90)
     diag_face = "\n".join([
         f'<rect x="306" y="54" width="46" height="28" fill="none" stroke="{P["border_hi"]}" stroke-width="1"/>',
@@ -428,9 +477,10 @@ def render_project_cards() -> dict[str, str]:
                 "and live WebRTC camera dashboards.",
             ],
             ["JAVA", "OPENCV", "FACENET", "MYSQL", "WEBRTC"],
-            "CI PASS",
+            statuses["aetherface"][0],
             False,
             diag_face,
+            statuses["aetherface"][1],
         ),
         "project-02.svg": render_project_card(
             "02",
@@ -439,12 +489,13 @@ def render_project_cards() -> dict[str, str]:
             [
                 "Voter education across 6+ nations with",
                 "Gemini AI voice assistant, Zod API",
-                "validation, and 85%+ test coverage.",
+                "validation, Firestore rules, and CI/CD.",
             ],
             ["REACT 19", "GEMINI AI", "FIREBASE", "ZOD"],
-            "ACTIVE",
+            statuses["electiq"][0],
             True,
             diag_elect,
+            statuses["electiq"][1],
         ),
         "project-03.svg": render_project_card(
             "03",
@@ -456,9 +507,10 @@ def render_project_cards() -> dict[str, str]:
                 "real-time charts and Vercel deployment.",
             ],
             ["NEXT.JS", "TYPESCRIPT", "TAILWIND", "VERCEL"],
-            "LIVE 200",
+            statuses["quantacraft"][0],
             False,
             diag_quant,
+            statuses["quantacraft"][1],
         ),
     }
 
@@ -486,7 +538,7 @@ def render_receipt(username: str, stats: dict[str, Any], meta: dict[str, Any]) -
         f'<text x="24" y="99" class="mono" font-size="10.5" fill="{P["ash"]}">“{esc(meta["latest_msg"])}”</text>',
         # Middle numeric column
         f'<line x1="650" y1="42" x2="650" y2="108" stroke="{P["border"]}" stroke-width="1"/>',
-        f'<text x="674" y="57" class="mono" font-size="9" fill="{P["dim"]}" letter-spacing="0.08em">YEARLY TOTAL</text>',
+        f'<text x="674" y="57" class="mono" font-size="9" fill="{P["dim"]}" letter-spacing="0.08em">CONTRIBUTIONS</text>',
         f'<text x="674" y="79" class="sans" font-size="20" font-weight="800" fill="{P["text"]}">{stats["total"]:,}</text>',
         f'<text x="674" y="99" class="mono" font-size="9" fill="{P["muted"]}">AUTO-REFRESH EVERY 6H</text>',
         # Deterministic barcode derived from commit SHA
@@ -590,6 +642,7 @@ def main() -> None:
 
     days, stats = fetch_contributions_and_stats(args.username)
     meta = fetch_github_meta(args.username, token, offline=args.offline)
+    statuses = fetch_project_statuses(token, offline=args.offline)
 
     files: dict[str, str] = {
         "banner.svg": render_banner(args.username, stats, meta),
@@ -602,7 +655,7 @@ def main() -> None:
         "section-05.svg": render_section_header("05", "TECH STACK", "CORE · ML · WEB · OPS"),
         "section-06.svg": render_section_header("06", "DISPATCH", "COMMIT RECEIPT · COLOPHON"),
     }
-    files.update(render_project_cards())
+    files.update(render_project_cards(statuses))
 
     for name, content in files.items():
         (out_dir / name).write_text(content, encoding="utf-8")
