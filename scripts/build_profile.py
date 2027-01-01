@@ -204,49 +204,57 @@ def svg_wrap(w: int, h: int, label: str, body: str, extra_style: str = "") -> st
 
 def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) -> str:
     W, H = 1200, 196
-    stars = [
-        (78, 36, 1.5, "#ECEAF6", 0.6), (154, 146, 1.8, "#F0ABFC", 0.7),
-        (232, 54, 1.4, "#67E8F9", 0.65), (318, 160, 1.6, "#A996DB", 0.6),
-        (410, 28, 1.4, "#F0ABFC", 0.65), (792, 30, 1.5, "#67E8F9", 0.65),
-        (884, 158, 1.8, "#F0ABFC", 0.7), (968, 48, 1.4, "#FBBF24", 0.6),
-        (1056, 148, 1.6, "#86EFAC", 0.6), (1128, 42, 1.7, "#E5484D", 0.7),
-        (114, 96, 1.2, "#D8CCF5", 0.5), (1088, 94, 1.2, "#D8CCF5", 0.5),
-    ]
-    star_svg = "".join(
-        f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{sc}" opacity="{so}"/>'
-        for sx, sy, sr, sc, so in stars
-    )
-
     parts = [
-        f'<rect x="0" y="0" width="{W}" height="{H}" rx="14" fill="{P["panel"]}"/>',
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{P["border_hi"]}" stroke-width="1"/>',
-        # Solid segmented Storm City color bars on left & right (no gradients)
-        '<rect x="18" y="34" width="4" height="42" fill="#67E8F9"/>',
-        '<rect x="18" y="76" width="4" height="44" fill="#F0ABFC"/>',
-        '<rect x="18" y="120" width="4" height="42" fill="#E5484D"/>',
-        f'<rect x="{W - 22}" y="34" width="4" height="42" fill="#E5484D"/>',
-        f'<rect x="{W - 22}" y="76" width="4" height="44" fill="#F0ABFC"/>',
-        f'<rect x="{W - 22}" y="120" width="4" height="42" fill="#67E8F9"/>',
-        star_svg,
-        # Centered large animated name in solid Storm City colors
+        f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["bg"]}"/>',
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
+        # Left vertical structural index bar
+        f'<rect x="0" y="0" width="6" height="{H}" fill="{P["accent"]}"/>',
+        # Animated name + field block
         '<g class="name-reveal">',
-        f'  <text x="{W / 2:.0f}" y="114" text-anchor="middle" class="sans" font-weight="900" font-size="88" letter-spacing="0.04em">'
-        f'<tspan fill="#ECEAF6">PARTH </tspan><tspan fill="#F0ABFC">KHOWAL</tspan></text>',
+        f'  <text x="34" y="88" class="sans" font-weight="900" font-size="60" fill="{P["text"]}" letter-spacing="-0.02em">PARTH KHOWAL</text>',
         '</g>',
-        '<line class="rule-reveal" x1="360" y1="142" x2="840" y2="142" stroke="#F0ABFC" stroke-width="3" stroke-linecap="round"/>',
+        f'<text x="36" y="120" class="mono" font-size="13.5" fill="{P["ash"]}" letter-spacing="0.09em">AI &amp; DATA SCIENCE  ·  COMPUTER VISION  ·  FULL-STACK SYSTEMS</text>',
+        # Bottom compact telemetry line inside banner
+        f'<line x1="34" y1="146" x2="770" y2="146" stroke="{P["border"]}" stroke-width="1"/>',
+        f'<text x="34" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">CONTRIBUTIONS</text>',
+        f'<text x="148" y="172" class="mono" font-size="11" font-weight="700" fill="{P["text"]}">{stats["total"]:,}</text>',
+        f'<text x="218" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">STREAK</text>',
+        f'<text x="278" y="172" class="mono" font-size="11" font-weight="700" fill="{P["text"]}">{stats["longest_streak"]}D MAX</text>',
+        f'<text x="354" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">REPOS</text>',
+        f'<text x="406" y="172" class="mono" font-size="11" font-weight="700" fill="{P["text"]}">{meta["public_repos"]}</text>',
+        f'<text x="456" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">PEAK</text>',
+        f'<text x="502" y="172" class="mono" font-size="11" font-weight="700" fill="{P["accent"]}">{stats["peak_count"]} ({esc(stats["peak_label"])})</text>',
     ]
+
+    # Right-side crisp solid geometric skyline + dot matrix motif
+    gx, gy, gw, gh = 815, 0, 385, H
+    parts.append(f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{H}" stroke="{P["border"]}" stroke-width="1"/>')
+    parts.append(f'<rect x="{gx + 1}" y="{gy + 1}" width="{gw - 2}" height="{gh - 2}" fill="{P["panel"]}"/>')
+    for ix in range(13):
+        for iy in range(6):
+            dx = gx + 24 + ix * 28
+            dy = gy + 24 + iy * 28
+            parts.append(f'<rect x="{dx - 1}" y="{dy - 1}" width="2" height="2" fill="{P["border_hi"]}" opacity="0.6"/>')
+
+    bar_heights = [26, 44, 32, 68, 52, 118, 86, 60, 94, 48, 72, 38, 82, 54, 40]
+    bar_w = 18
+    base_y = H - 22
+    for i, bh in enumerate(bar_heights):
+        bx = gx + 24 + i * 22.5
+        col = P["accent"] if i == 5 else (P["ash"] if bh >= 80 else (P["slate"] if bh >= 50 else "#2E2E40"))
+        parts.append(f'<rect x="{bx:.1f}" y="{base_y - bh}" width="{bar_w}" height="{bh}" fill="{col}"/>')
+        if i == 5:
+            parts.append(f'<line x1="{bx + bar_w / 2:.1f}" y1="{base_y - bh}" x2="{bx + bar_w / 2:.1f}" y2="{base_y - bh - 26}" stroke="{P["silver"]}" stroke-width="1.4"/>')
+            parts.append(f'<circle cx="{bx + bar_w / 2:.1f}" cy="{base_y - bh - 26}" r="2.8" fill="{P["text"]}"/>')
+
+    parts.append(f'<line x1="{gx + 24}" y1="{base_y}" x2="{W - 24}" y2="{base_y}" stroke="{P["border_hi"]}" stroke-width="1"/>')
 
     extra_css = (
         "  @keyframes nameIn {\n"
-        "    0% { opacity: 0; transform: translateY(12px); letter-spacing: 0.1em; }\n"
-        "    100% { opacity: 1; transform: translateY(0px); letter-spacing: 0.04em; }\n"
+        "    0% { opacity: 0; transform: translateY(10px); }\n"
+        "    100% { opacity: 1; transform: translateY(0px); }\n"
         "  }\n"
-        "  @keyframes ruleIn {\n"
-        "    0% { opacity: 0; transform: scaleX(0); }\n"
-        "    100% { opacity: 1; transform: scaleX(1); }\n"
-        "  }\n"
-        "  .name-reveal { animation: nameIn 1.0s cubic-bezier(0.22, 1, 0.36, 1) forwards; }\n"
-        "  .rule-reveal { transform-box: fill-box; transform-origin: center; animation: ruleIn 0.85s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }\n"
+        "  .name-reveal { animation: nameIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }\n"
     )
     return svg_wrap(W, H, f"{username} Profile Banner", "\n".join(parts), extra_css)
 
