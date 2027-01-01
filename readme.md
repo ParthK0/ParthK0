@@ -8,12 +8,12 @@
 
 <!-- Section Quick-Jump Navigation -->
 <p align="center">
-  <a href="#01--profile"><img src="https://img.shields.io/badge/01_PROFILE-1A1A25?style=flat-square&labelColor=0F0F15" alt="01 Profile"/></a>&nbsp;
-  <a href="#02--telemetry"><img src="https://img.shields.io/badge/02_TELEMETRY-1A1A25?style=flat-square&labelColor=0F0F15" alt="02 Telemetry"/></a>&nbsp;
-  <a href="#03--storm-city"><img src="https://img.shields.io/badge/03_STORM_CITY-E2536F?style=flat-square&labelColor=0F0F15" alt="03 Storm City"/></a>&nbsp;
-  <a href="#04--selected-work"><img src="https://img.shields.io/badge/04_WORK-1A1A25?style=flat-square&labelColor=0F0F15" alt="04 Work"/></a>&nbsp;
-  <a href="#05--tech-stack"><img src="https://img.shields.io/badge/05_STACK-1A1A25?style=flat-square&labelColor=0F0F15" alt="05 Stack"/></a>&nbsp;
-  <a href="#06--dispatch"><img src="https://img.shields.io/badge/06_DISPATCH-1A1A25?style=flat-square&labelColor=0F0F15" alt="06 Dispatch"/></a>
+  <a href="#01--profile"><img src="https://img.shields.io/badge/01_PROFILE-1C1830?style=flat-square&labelColor=0D1117" alt="01 Profile"/></a>&nbsp;
+  <a href="#02--telemetry"><img src="https://img.shields.io/badge/02_TELEMETRY-1C1830?style=flat-square&labelColor=0D1117" alt="02 Telemetry"/></a>&nbsp;
+  <a href="#03--storm-city"><img src="https://img.shields.io/badge/03_STORM_CITY-554780?style=flat-square&labelColor=0D1117" alt="03 Storm City"/></a>&nbsp;
+  <a href="#04--selected-work"><img src="https://img.shields.io/badge/04_WORK-1C1830?style=flat-square&labelColor=0D1117" alt="04 Work"/></a>&nbsp;
+  <a href="#05--tech-stack"><img src="https://img.shields.io/badge/05_STACK-1C1830?style=flat-square&labelColor=0D1117" alt="05 Stack"/></a>&nbsp;
+  <a href="#06--dispatch"><img src="https://img.shields.io/badge/06_DISPATCH-1C1830?style=flat-square&labelColor=0D1117" alt="06 Dispatch"/></a>
 </p>
 
 <br/>
@@ -37,10 +37,10 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 
 <br/>
 
-<a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LINKEDIN-1A1A25?style=flat-square&logo=linkedin&logoColor=DDDCE8" alt="LinkedIn"/></a>&nbsp;
-<a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1A1A25?style=flat-square&logo=gmail&logoColor=DDDCE8" alt="Email"/></a>&nbsp;
-<a href="https://leetcode.com/u/pk1662005/"><img src="https://img.shields.io/badge/LEETCODE-1A1A25?style=flat-square&logo=leetcode&logoColor=DDDCE8" alt="LeetCode"/></a>&nbsp;
-<a href="https://instagram.com/parthkhowal222"><img src="https://img.shields.io/badge/INSTAGRAM-1A1A25?style=flat-square&logo=instagram&logoColor=DDDCE8" alt="Instagram"/></a>
+<a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LINKEDIN-1C1830?style=flat-square&logo=linkedin&logoColor=D8CCF5" alt="LinkedIn"/></a>&nbsp;
+<a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1C1830?style=flat-square&logo=gmail&logoColor=D8CCF5" alt="Email"/></a>&nbsp;
+<a href="https://leetcode.com/u/pk1662005/"><img src="https://img.shields.io/badge/LEETCODE-1C1830?style=flat-square&logo=leetcode&logoColor=D8CCF5" alt="LeetCode"/></a>&nbsp;
+<a href="https://instagram.com/parthkhowal222"><img src="https://img.shields.io/badge/INSTAGRAM-1C1830?style=flat-square&logo=instagram&logoColor=D8CCF5" alt="Instagram"/></a>
 
 </td>
 <td width="42%" valign="top">
@@ -80,16 +80,17 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-03.svg" width="100%" alt="03 Storm City"/>
 
 <p align="center">
-  <a href="https://parthk0.github.io/ParthK0/"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/city.svg" width="100%" alt="Storm City — 365-day contribution skyline with live deployment weather" /></a>
+  <a href="https://parthk0.github.io/ParthK0/"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/city.svg" width="100%" alt="Storm City — isometric city built from my GitHub contributions" /></a>
 </p>
 
 <p align="center">
-  <a href="https://parthk0.github.io/ParthK0/"><img src="https://img.shields.io/badge/EXPLORE_IN_3D-1A1A25?style=flat-square&logo=three.js&logoColor=F2F1F7" alt="Explore in 3D"/></a>&nbsp;
-  <a href="https://github.com/ParthK0/ParthK0/issues/new?title=%5BSTRIKE%5D+Strike+the+City&labels=strike-city&body=Optional+date+(YYYY-MM-DD)+to+strike%3A+"><img src="https://img.shields.io/badge/STRIKE_THE_CITY-E2536F?style=flat-square&logo=github&logoColor=0F0F15" alt="Strike the City"/></a>
+  <a href="https://parthk0.github.io/ParthK0/"><img src="https://img.shields.io/badge/EXPLORE_FLAT_VIEW-1C1830?style=flat-square&logo=githubpages&logoColor=D8CCF5" alt="Explore Flat View"/></a>&nbsp;
+  <a href="https://parthk0.github.io/ParthK0/3d.html"><img src="https://img.shields.io/badge/FLY_AROUND_IN_3D-554780?style=flat-square&logo=three.js&logoColor=F0ABFC" alt="Fly around in 3D"/></a>&nbsp;
+  <a href="https://github.com/ParthK0/ParthK0/issues/new?title=Add+my+car"><img src="https://img.shields.io/badge/ADD_YOUR_CAR-1C1830?style=flat-square&logo=github&logoColor=F0ABFC" alt="Add your car"/></a>
 </p>
 
 <p align="center">
-  <sub>Click the skyline to orbit all 365+ towers in 3D WebGL, or open an issue to drop lightning on a tower and pin your <code>@username</code>.</sub>
+  <sub>Every tower is a day of my GitHub year. Lightning hits the busiest day, the red beacon marks the latest, and opening an issue titled <code>Add my car</code> puts your car on the road. Rebuilt every 6 hours.</sub>
 </p>
 
 <br/>
@@ -106,18 +107,18 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 <td width="33.3%" align="center" valign="top">
   <a href="https://github.com/ParthK0/FaceRecognitionJavaFX"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-01.svg" width="100%" alt="01 AetherFace"/></a>
   <br/>
-  <a href="https://github.com/ParthK0/FaceRecognitionJavaFX"><img src="https://img.shields.io/badge/SOURCE-1A1A25?style=flat-square&logo=github&logoColor=DDDCE8" alt="AetherFace Source"/></a>
+  <a href="https://github.com/ParthK0/FaceRecognitionJavaFX"><img src="https://img.shields.io/badge/SOURCE-1C1830?style=flat-square&logo=github&logoColor=D8CCF5" alt="AetherFace Source"/></a>
 </td>
 <td width="33.3%" align="center" valign="top">
   <a href="https://github.com/ParthK0/election"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-02.svg" width="100%" alt="02 ElectIQ"/></a>
   <br/>
-  <a href="https://github.com/ParthK0/election"><img src="https://img.shields.io/badge/SOURCE-1A1A25?style=flat-square&logo=github&logoColor=DDDCE8" alt="ElectIQ Source"/></a>
+  <a href="https://github.com/ParthK0/election"><img src="https://img.shields.io/badge/SOURCE-1C1830?style=flat-square&logo=github&logoColor=D8CCF5" alt="ElectIQ Source"/></a>
 </td>
 <td width="33.3%" align="center" valign="top">
   <a href="https://github.com/ParthK0/Quantacraft"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-03.svg" width="100%" alt="03 QuantaCraft"/></a>
   <br/>
-  <a href="https://github.com/ParthK0/Quantacraft"><img src="https://img.shields.io/badge/SOURCE-1A1A25?style=flat-square&logo=github&logoColor=DDDCE8" alt="QuantaCraft Source"/></a>&nbsp;
-  <a href="https://quantacraft.vercel.app"><img src="https://img.shields.io/badge/LIVE-E2536F?style=flat-square&logo=vercel&logoColor=0F0F15" alt="QuantaCraft Live"/></a>
+  <a href="https://github.com/ParthK0/Quantacraft"><img src="https://img.shields.io/badge/SOURCE-1C1830?style=flat-square&logo=github&logoColor=D8CCF5" alt="QuantaCraft Source"/></a>&nbsp;
+  <a href="https://quantacraft.vercel.app"><img src="https://img.shields.io/badge/LIVE-554780?style=flat-square&logo=vercel&logoColor=F0ABFC" alt="QuantaCraft Live"/></a>
 </td>
 </tr>
 </table>
@@ -199,8 +200,8 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 </p>
 
 <p align="center">
-  <a href="https://github.com/ParthK0"><img src="https://img.shields.io/badge/PARTHK0-1A1A25?style=flat-square&labelColor=0F0F15" alt="ParthK0"/></a>&nbsp;
-  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LINKEDIN-1A1A25?style=flat-square&logo=linkedin&logoColor=DDDCE8" alt="LinkedIn"/></a>&nbsp;
-  <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1A1A25?style=flat-square&logo=gmail&logoColor=DDDCE8" alt="Email"/></a>&nbsp;
-  <img src="https://komarev.com/ghpvc/?username=ParthK0&label=VIEWS&color=1A1A25&labelColor=E2536F&style=flat-square" alt="Profile Views"/>
+  <a href="https://github.com/ParthK0"><img src="https://img.shields.io/badge/PARTHK0-1C1830?style=flat-square&labelColor=0D1117" alt="ParthK0"/></a>&nbsp;
+  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/"><img src="https://img.shields.io/badge/LINKEDIN-1C1830?style=flat-square&logo=linkedin&logoColor=D8CCF5" alt="LinkedIn"/></a>&nbsp;
+  <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1C1830?style=flat-square&logo=gmail&logoColor=D8CCF5" alt="Email"/></a>&nbsp;
+  <img src="https://komarev.com/ghpvc/?username=ParthK0&label=VIEWS&color=1C1830&labelColor=554780&style=flat-square" alt="Profile Views"/>
 </p>

@@ -5,6 +5,8 @@ on:
     # Every 6 hours
     - cron: "0 */6 * * *"
   workflow_dispatch:
+  issues:
+    types: [opened]
   push:
     branches:
       - main
@@ -12,9 +14,14 @@ on:
 
 permissions:
   contents: write
+  issues: read
+
+concurrency:
+  group: profile-art
 
 jobs:
   build:
+    if: github.event_name != 'issues' || github.event.issue.title == 'Add my car'
     runs-on: ubuntu-latest
 
     steps:
@@ -26,18 +33,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate Storm City SVG, 3D Data & Deployment Weather
-        run: python scripts/build_city.py --username "${{ github.repository_owner }}" --out-dir dist
+      - name: Build Storm City (2D SVG, Interactive Flat View & 3D Viewer)
+        run: mkdir -p dist && python3 scripts/city.py "${{ github.repository_owner }}" dist/city.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate Profile SVGs (Banner, Telemetry, Cards, Receipt)
-        run: python scripts/build_profile.py --username "${{ github.repository_owner }}" --city-data dist/city-data.json --out-dir dist
+      - name: Generate Matching Profile SVGs
+        run: python3 scripts/build_profile.py --username "${{ github.repository_owner }}" --out-dir dist
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Copy Interactive 3D Storm City Viewer
-        run: cp web/index.html dist/index.html
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4

@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Contribution City</title>
+<style>body{margin:0;overflow:hidden;font:14px sans-serif;color:#ECEAF6}#i{position:fixed;left:12px;top:12px;background:#171426dd;padding:8px 12px;border-radius:8px}a{color:#F0ABFC}</style>
+<div id="i"><span id="t">Drag to rotate, scroll to zoom, click a tower or landmark</span><br><a href="./">Back to flat view</a></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D=__DATA__, scene=new THREE.Scene(); scene.background=new THREE.Color(D.sky); scene.fog=new THREE.Fog(D.sky,80,190);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,1000), ren=new THREE.WebGLRenderer({antialias:true});
+ren.setSize(innerWidth,innerHeight); document.body.appendChild(ren.domElement); cam.position.set(-28,34,46); ren.setPixelRatio(Math.min(devicePixelRatio,2)); ren.shadowMap.enabled=true;
+const ctl=new THREE.OrbitControls(cam,ren.domElement); ctl.maxPolarAngle=1.5; ctl.enableDamping=true; ctl.autoRotate=true; ctl.autoRotateSpeed=.4; ctl.minDistance=12; ctl.maxDistance=130; ren.domElement.addEventListener('pointerdown',()=>ctl.autoRotate=false);
+scene.add(new THREE.HemisphereLight(0xd8ccf5,0x181425,1)); const sun=new THREE.DirectionalLight(0xffffff,.5); sun.position.set(20,40,20); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-50,right:50,top:30,bottom:-30}); scene.add(sun);
+const weeks=Math.max(...D.days.map(d=>d[0]))+1, X=w=>(w-weeks/2)*1.4, Z=d=>(d-3)*1.4, pick=[];
+function mesh(geo,color,x,y,z,info){const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color}));m.position.set(x,y,z);m.castShadow=y>.3;m.receiveShadow=true;scene.add(m);if(info){m.userData=info;pick.push(m)}return m}
+const box=(w,h,d,c,x,y,z,i)=>mesh(new THREE.BoxGeometry(w,h,d),c,x,y,z,i);
+box(weeks*1.4+4,.4,18,'#1d1930',0,-.2,0);
+for(const [w,d,date,n,h] of D.days){
+  if(n) box(1,h,1,h>11?'#d8ccf5':h>7?'#a996db':'#7a68ae',X(w),h/2,Z(d),{text:date+': '+n+' contributions',url:`https://github.com/${D.user}?tab=overview&from=${date}&to=${date}`});
+  else if((w*7+d)%4==0) mesh(new THREE.ConeGeometry(.4,1.2,6),'#4f7d68',X(w),.6,Z(d));
+}
+const win=new THREE.BoxGeometry(.16,.22,.04), glow=new THREE.MeshBasicMaterial({color:'#f5d0fe'});
+for(const [w,d,date,n,h] of D.days) if(n) for(let k=.7;k<h-.4;k+=.8) for(const dx of [-.24,.24]) if((w*31+d*7+Math.round(k*10)+(dx>0))%3){const m=new THREE.Mesh(win,glow);m.position.set(X(w)+dx,k,Z(d)+.52);scene.add(m)}
+function label(text,x,y,z){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.font='bold 28px sans-serif';g.textAlign='center';g.fillStyle='#fff';g.fillText(text,128,42,250);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.position.set(x,y,z);s.scale.set(8,2,1);scene.add(s);return s}
+D.marks.forEach(([name,repo,color],i)=>{const x=(i-1)*16, info={text:name,url:repo&&`https://github.com/${D.user}/${repo}`};
+  box(3,8,3,color,x,4,-12,info); mesh(new THREE.OctahedronGeometry(2),color,x,11,-12,info); label(name,x,15,-12)});
+for(const z of [-7,7]) box(weeks*1.4+4,.1,2,'#332c52',0,.05,z);
+const cars=[], span=weeks*1.4+2;
+for(let i=0;i<10+D.guests.length;i++){const guest=D.guests[i], z=i%2?-7:7;
+  const car=box(1.6,.7,.9,['#f0abfc','#e5484d','#e8e6f2','#a78bfa'][i%4],0,.5,z,guest&&{text:'@'+guest,url:'https://github.com/'+guest});
+  cars.push({car,at:i*span/(10+D.guests.length),dir:i%2?-1:1,tag:guest&&label('@'+guest,0,3,z)})}
+const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(); let down;
+function hit(e){mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(mouse,cam);const h=ray.intersectObjects(pick)[0];return h&&h.object.userData}
+ren.domElement.onpointermove=e=>{const h=hit(e);if(h)document.getElementById('t').textContent=h.text};
+ren.domElement.onpointerdown=e=>down=[e.clientX,e.clientY];
+ren.domElement.onpointerup=e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5){const h=hit(e);if(h&&h.url)window.open(h.url,'_blank','noopener')}};
+onresize=()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)};
+ren.setAnimationLoop(t=>{for(const c of cars){c.car.position.x=((c.at+c.dir*t/250)%span+span)%span-span/2;if(c.tag)c.tag.position.x=c.car.position.x}ctl.update();ren.render(scene,cam)});
+</script>

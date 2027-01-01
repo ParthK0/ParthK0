@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Generate cohesive solid-color SVGs for ParthK0's GitHub profile README.
+"""Generate cohesive profile SVGs matching github-storm-city's exact UI palette.
 
-All assets share the flat obsidian/slate/ash/crimson palette sampled from
-proflie.png (matching Storm City) — zero gradients, zero neon glow, zero
-third-party Vercel card dependencies.
+Palette matches scripts/city.py & scripts/3d.html:
+  #0D1117 (sky), #141122 / #1C1830 / #282142 (surfaces),
+  #2E2845 / #554780 (borders), #D8CCF5 / #A996DB / #7A68AE (lilac tones),
+  #F0ABFC (peak/accent), #E5484D (beacon red), #ECEAF6 (text).
 
 Outputs into --out-dir:
   - banner.svg
   - stats.svg
-  - neural-stack.svg
   - project-01.svg, project-02.svg, project-03.svg
   - receipt.svg
   - section-01.svg .. section-06.svg
@@ -22,28 +22,30 @@ import hashlib
 import html
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 from typing import Any
 
 DEFAULT_USERNAME = os.environ.get("GH_USERNAME", "ParthK0")
 
-# Exact flat solid palette shared with Storm City & proflie.png
+# Exact UI palette from github-storm-city (city.py / 3d.html)
 P = {
-    "bg": "#0F0F15",
-    "panel": "#14141C",
-    "panel_alt": "#1A1A25",
-    "panel_hi": "#232332",
-    "border": "#2A2A3B",
-    "border_hi": "#3F3F54",
-    "text": "#F2F1F7",
-    "muted": "#9A99B0",
-    "dim": "#66657D",
-    "ash": "#B8B7C9",
-    "silver": "#DDDCE8",
-    "slate": "#5D5C76",
-    "accent": "#E2536F",
-    "accent_dark": "#4B2632",
+    "bg": "#0D1117",
+    "panel": "#141122",
+    "panel_alt": "#1C1830",
+    "panel_hi": "#282142",
+    "border": "#2E2845",
+    "border_hi": "#554780",
+    "text": "#ECEAF6",
+    "muted": "#A8A2C0",
+    "dim": "#7A68AE",
+    "ash": "#A996DB",
+    "silver": "#D8CCF5",
+    "slate": "#554780",
+    "accent": "#F0ABFC",
+    "accent_dark": "#3B3160",
+    "beacon": "#E5484D",
 }
 
 FONT_SANS = 'ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'
@@ -507,13 +509,77 @@ def render_receipt(username: str, stats: dict[str, Any], meta: dict[str, Any]) -
 
 
 # ---------------------------------------------------------------------------
+# Contribution Calendar Fetching (self-contained, no build_city dependency)
+# ---------------------------------------------------------------------------
+
+def fetch_contributions_and_stats(username: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    req = urllib.request.Request(
+        f"https://github.com/users/{username}/contributions",
+        headers={"User-Agent": "ParthK0-ProfileGen/1.0", "X-Requested-With": "XMLHttpRequest"},
+    )
+    page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+
+    cells: dict[str, str] = {}
+    for tag in re.findall(r"<td[^>]*data-date[^>]*>", page):
+        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
+        if "id" in attrs and "data-date" in attrs:
+            cells[attrs["id"]] = attrs["data-date"]
+
+    by_date: dict[str, int] = {}
+    for cid, text in re.findall(r'<tool-tip[^>]*for="([^"]+)"[^>]*>\s*([^<]+)', page):
+        if cid in cells:
+            m = re.match(r"([\d,]+)\s+contribution", text.strip(), re.IGNORECASE)
+            by_date[cells[cid]] = int(m.group(1).replace(",", "")) if m else 0
+
+    if not by_date:
+        raise RuntimeError("Could not parse contribution calendar from GitHub.")
+
+    days = [{"date": d, "count": by_date[d]} for d in sorted(by_date)]
+    total = sum(d["count"] for d in days)
+    active_days = sum(1 for d in days if d["count"] > 0)
+
+    longest = run = 0
+    for d in days:
+        if d["count"] > 0:
+            run += 1
+            longest = max(longest, run)
+        else:
+            run = 0
+
+    current = 0
+    for d in reversed(days):
+        if d["count"] > 0:
+            current += 1
+        else:
+            if d is days[-1] and len(days) > 1 and days[-2]["count"] > 0:
+                continue
+            break
+
+    peak_day = max(days, key=lambda d: (d["count"], d["date"]))
+    parsed = dt.date.fromisoformat(peak_day["date"])
+    peak_label = f"{parsed.day} {parsed.strftime('%b %Y').upper()}"
+
+    stats = {
+        "total": total,
+        "active_days": active_days,
+        "longest_streak": longest,
+        "current_streak": current,
+        "peak_date": peak_day["date"],
+        "peak_count": peak_day["count"],
+        "peak_label": peak_label,
+        "latest_date": days[-1]["date"],
+        "latest_count": days[-1]["count"],
+    }
+    return days, stats
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate cohesive solid-color profile SVGs.")
+    parser = argparse.ArgumentParser(description="Generate cohesive Storm City UI profile SVGs.")
     parser.add_argument("--username", default=DEFAULT_USERNAME)
-    parser.add_argument("--city-data", default="dist/city-data.json", help="Path to city-data.json from build_city.py")
     parser.add_argument("--out-dir", default="dist")
     parser.add_argument("--offline", action="store_true", help="Skip GitHub API calls")
     args = parser.parse_args()
@@ -522,9 +588,7 @@ def main() -> None:
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    city_data = json.loads(Path(args.city_data).read_text(encoding="utf-8"))
-    days = city_data["days"]
-    stats = city_data["stats"]
+    days, stats = fetch_contributions_and_stats(args.username)
     meta = fetch_github_meta(args.username, token, offline=args.offline)
 
     files: dict[str, str] = {
@@ -533,7 +597,7 @@ def main() -> None:
         "receipt.svg": render_receipt(args.username, stats, meta),
         "section-01.svg": render_section_header("01", "PROFILE", "BIO · LINKS"),
         "section-02.svg": render_section_header("02", "TELEMETRY", "SELF-HOSTED · LIVE"),
-        "section-03.svg": render_section_header("03", "STORM CITY", "2D SVG · 3D WEBGL · DEPLOY WEATHER"),
+        "section-03.svg": render_section_header("03", "STORM CITY", "FLAT VIEW · 3D · VISITOR CARS"),
         "section-04.svg": render_section_header("04", "SELECTED WORK", "FEATURED SYSTEMS"),
         "section-05.svg": render_section_header("05", "TECH STACK", "CORE · ML · WEB · OPS"),
         "section-06.svg": render_section_header("06", "DISPATCH", "COMMIT RECEIPT · COLOPHON"),
@@ -544,6 +608,7 @@ def main() -> None:
         (out_dir / name).write_text(content, encoding="utf-8")
 
     print(f"Generated {len(files)} profile SVGs in {out_dir}:")
+    print(f"  total={stats['total']} streak={stats['longest_streak']}d peak={stats['peak_count']} ({stats['peak_date']})")
     print(f"  latest_repo={meta['latest_repo']} sha={meta['latest_sha']} langs={meta['languages']}")
 
 
