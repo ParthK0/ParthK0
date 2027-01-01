@@ -205,12 +205,12 @@ def svg_wrap(w: int, h: int, label: str, body: str, extra_style: str = "") -> st
 def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) -> str:
     W, H = 1200, 196
     stars = [
-        (78, 36, 1.5, "#ECEAF6", 0.55), (154, 146, 1.8, "#F0ABFC", 0.65),
-        (232, 54, 1.3, "#67E8F9", 0.6), (318, 160, 1.6, "#A996DB", 0.55),
-        (410, 28, 1.4, "#F0ABFC", 0.6), (792, 30, 1.5, "#67E8F9", 0.6),
-        (884, 158, 1.8, "#F0ABFC", 0.65), (968, 48, 1.4, "#FBBF24", 0.55),
-        (1056, 148, 1.6, "#86EFAC", 0.55), (1128, 42, 1.7, "#E5484D", 0.65),
-        (114, 96, 1.2, "#D8CCF5", 0.45), (1088, 94, 1.2, "#D8CCF5", 0.45),
+        (78, 36, 1.5, "#ECEAF6", 0.6), (154, 146, 1.8, "#F0ABFC", 0.7),
+        (232, 54, 1.4, "#67E8F9", 0.65), (318, 160, 1.6, "#A996DB", 0.6),
+        (410, 28, 1.4, "#F0ABFC", 0.65), (792, 30, 1.5, "#67E8F9", 0.65),
+        (884, 158, 1.8, "#F0ABFC", 0.7), (968, 48, 1.4, "#FBBF24", 0.6),
+        (1056, 148, 1.6, "#86EFAC", 0.6), (1128, 42, 1.7, "#E5484D", 0.7),
+        (114, 96, 1.2, "#D8CCF5", 0.5), (1088, 94, 1.2, "#D8CCF5", 0.5),
     ]
     star_svg = "".join(
         f'<circle cx="{sx}" cy="{sy}" r="{sr}" fill="{sc}" opacity="{so}"/>'
@@ -218,41 +218,22 @@ def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) ->
     )
 
     parts = [
-        '<defs>',
-        '  <linearGradient id="bannerBg" x1="0" y1="0" x2="1" y2="1">',
-        '    <stop offset="0%" stop-color="#0D1117"/>',
-        '    <stop offset="52%" stop-color="#171426"/>',
-        '    <stop offset="100%" stop-color="#241B3B"/>',
-        '  </linearGradient>',
-        '  <radialGradient id="bannerHaze" cx="50%" cy="55%" r="55%">',
-        '    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>',
-        '    <stop offset="65%" stop-color="#E879F9" stop-opacity="0.10"/>',
-        '    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>',
-        '  </radialGradient>',
-        '  <linearGradient id="nameAccent" x1="0" y1="0" x2="1" y2="0">',
-        '    <stop offset="0%" stop-color="#F0ABFC"/>',
-        '    <stop offset="50%" stop-color="#D8CCF5"/>',
-        '    <stop offset="100%" stop-color="#67E8F9"/>',
-        '  </linearGradient>',
-        '  <linearGradient id="ruleGrad" x1="0" y1="0" x2="1" y2="0">',
-        '    <stop offset="0%" stop-color="#67E8F9"/>',
-        '    <stop offset="50%" stop-color="#F0ABFC"/>',
-        '    <stop offset="100%" stop-color="#E5484D"/>',
-        '  </linearGradient>',
-        '</defs>',
-        f'<rect x="0" y="0" width="{W}" height="{H}" rx="14" fill="url(#bannerBg)"/>',
-        f'<rect x="0" y="0" width="{W}" height="{H}" rx="14" fill="url(#bannerHaze)"/>',
+        f'<rect x="0" y="0" width="{W}" height="{H}" rx="14" fill="{P["panel"]}"/>',
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{P["border_hi"]}" stroke-width="1"/>',
-        # Left & right subtle Storm City accent bars
-        f'<rect x="18" y="34" width="4" height="{H - 68}" rx="2" fill="url(#ruleGrad)" opacity="0.85"/>',
-        f'<rect x="{W - 22}" y="34" width="4" height="{H - 68}" rx="2" fill="url(#ruleGrad)" opacity="0.85"/>',
+        # Solid segmented Storm City color bars on left & right (no gradients)
+        '<rect x="18" y="34" width="4" height="42" fill="#67E8F9"/>',
+        '<rect x="18" y="76" width="4" height="44" fill="#F0ABFC"/>',
+        '<rect x="18" y="120" width="4" height="42" fill="#E5484D"/>',
+        f'<rect x="{W - 22}" y="34" width="4" height="42" fill="#E5484D"/>',
+        f'<rect x="{W - 22}" y="76" width="4" height="44" fill="#F0ABFC"/>',
+        f'<rect x="{W - 22}" y="120" width="4" height="42" fill="#67E8F9"/>',
         star_svg,
-        # Centered large animated name in full Storm City colors
+        # Centered large animated name in solid Storm City colors
         '<g class="name-reveal">',
         f'  <text x="{W / 2:.0f}" y="114" text-anchor="middle" class="sans" font-weight="900" font-size="88" letter-spacing="0.04em">'
-        f'<tspan fill="#ECEAF6">PARTH </tspan><tspan fill="url(#nameAccent)">KHOWAL</tspan></text>',
+        f'<tspan fill="#ECEAF6">PARTH </tspan><tspan fill="#F0ABFC">KHOWAL</tspan></text>',
         '</g>',
-        '<line class="rule-reveal" x1="360" y1="142" x2="840" y2="142" stroke="url(#ruleGrad)" stroke-width="3" stroke-linecap="round"/>',
+        '<line class="rule-reveal" x1="360" y1="142" x2="840" y2="142" stroke="#F0ABFC" stroke-width="3" stroke-linecap="round"/>',
     ]
 
     extra_css = (
