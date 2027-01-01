@@ -203,51 +203,14 @@ def svg_wrap(w: int, h: int, label: str, body: str, extra_style: str = "") -> st
 # ---------------------------------------------------------------------------
 
 def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) -> str:
-    W, H = 1200, 196
+    W, H = 1200, 176
     parts = [
-        f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["bg"]}"/>',
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
-        # Left vertical structural index bar
-        f'<rect x="0" y="0" width="6" height="{H}" fill="{P["accent"]}"/>',
-        # Animated name + field block
+        f'<rect x="0" y="0" width="{W}" height="{H}" rx="12" fill="{P["bg"]}"/>',
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
         '<g class="name-reveal">',
-        f'  <text x="34" y="88" class="sans" font-weight="900" font-size="60" fill="{P["text"]}" letter-spacing="-0.02em">PARTH KHOWAL</text>',
+        f'  <text x="{W / 2:.0f}" y="118" text-anchor="middle" class="sans" font-weight="900" font-size="96" fill="{P["text"]}" letter-spacing="0.03em">PARTH KHOWAL</text>',
         '</g>',
-        f'<text x="36" y="120" class="mono" font-size="13.5" fill="{P["ash"]}" letter-spacing="0.09em">AI &amp; DATA SCIENCE  ·  COMPUTER VISION  ·  FULL-STACK SYSTEMS</text>',
-        # Bottom compact telemetry line inside banner
-        f'<line x1="34" y1="146" x2="770" y2="146" stroke="{P["border"]}" stroke-width="1"/>',
-        f'<text x="34" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">CONTRIBUTIONS</text>',
-        f'<text x="148" y="172" class="mono" font-size="11" font-weight="700" fill="{P["text"]}">{stats["total"]:,}</text>',
-        f'<text x="218" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">STREAK</text>',
-        f'<text x="278" y="172" class="mono" font-size="11" font-weight="700" fill="{P["text"]}">{stats["longest_streak"]}D MAX</text>',
-        f'<text x="354" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">REPOS</text>',
-        f'<text x="406" y="172" class="mono" font-size="11" font-weight="700" fill="{P["text"]}">{meta["public_repos"]}</text>',
-        f'<text x="456" y="172" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">PEAK</text>',
-        f'<text x="502" y="172" class="mono" font-size="11" font-weight="700" fill="{P["accent"]}">{stats["peak_count"]} ({esc(stats["peak_label"])})</text>',
     ]
-
-    # Right-side crisp solid geometric skyline + dot matrix motif
-    gx, gy, gw, gh = 815, 0, 385, H
-    parts.append(f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{H}" stroke="{P["border"]}" stroke-width="1"/>')
-    parts.append(f'<rect x="{gx + 1}" y="{gy + 1}" width="{gw - 2}" height="{gh - 2}" fill="{P["panel"]}"/>')
-    for ix in range(13):
-        for iy in range(6):
-            dx = gx + 24 + ix * 28
-            dy = gy + 24 + iy * 28
-            parts.append(f'<rect x="{dx - 1}" y="{dy - 1}" width="2" height="2" fill="{P["border_hi"]}" opacity="0.6"/>')
-
-    bar_heights = [26, 44, 32, 68, 52, 118, 86, 60, 94, 48, 72, 38, 82, 54, 40]
-    bar_w = 18
-    base_y = H - 22
-    for i, bh in enumerate(bar_heights):
-        bx = gx + 24 + i * 22.5
-        col = P["accent"] if i == 5 else (P["ash"] if bh >= 80 else (P["slate"] if bh >= 50 else "#2E2E40"))
-        parts.append(f'<rect x="{bx:.1f}" y="{base_y - bh}" width="{bar_w}" height="{bh}" fill="{col}"/>')
-        if i == 5:
-            parts.append(f'<line x1="{bx + bar_w / 2:.1f}" y1="{base_y - bh}" x2="{bx + bar_w / 2:.1f}" y2="{base_y - bh - 26}" stroke="{P["silver"]}" stroke-width="1.4"/>')
-            parts.append(f'<circle cx="{bx + bar_w / 2:.1f}" cy="{base_y - bh - 26}" r="2.8" fill="{P["text"]}"/>')
-
-    parts.append(f'<line x1="{gx + 24}" y1="{base_y}" x2="{W - 24}" y2="{base_y}" stroke="{P["border_hi"]}" stroke-width="1"/>')
 
     extra_css = (
         "  @keyframes nameIn {\n"
