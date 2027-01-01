@@ -14,8 +14,6 @@
   <a href="#04--tech-stack"><img src="https://img.shields.io/badge/04_STACK-1C1830?style=flat-square&labelColor=0D1117" alt="04 Stack"/></a>
 </p>
 
-<br/>
-
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- 01 / ABOUT ME -->
 <!-- ═══════════════════════════════════════════════════════════ -->
@@ -23,19 +21,19 @@
 <a id="01--about-me"></a>
 <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-01.svg" width="100%" alt="01 About Me"/>
 
-<br/>
+Hi, I'm **Parth Khowal** 👋
 
-Hi, I'm **Parth**. I like taking an idea all the way to something people can use, especially where AI meets full-stack engineering. Lately that has meant face recognition, fintech and open source.
+I'm an **AI &amp; Data Science undergraduate (2024–2028)** and **Full-Stack Developer Intern at MSKard Business Solutions**.
 
-I'm a full-stack developer intern at **MSKard Business Solutions** and an AI &amp; Data Science student (**2024–2028**). Open to internships.
+I enjoy turning ideas into real-world products, building at the intersection of AI and full-stack engineering. My interests span AI-powered applications, face recognition, fintech, developer tools, and open-source software.
 
-<br/>
+I believe in learning by building, contributing to meaningful projects, and solving problems that create real impact.
+
+**Open to internship opportunities, collaborations, and open-source contributions.**
 
 <a href="https://www.linkedin.com/in/parth-khowal-a37903294/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LINKEDIN-1C1830?style=flat-square&logo=linkedin&logoColor=D8CCF5" alt="LinkedIn"/></a>&nbsp;
 <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1C1830?style=flat-square&logo=gmail&logoColor=D8CCF5" alt="Email"/></a>&nbsp;
 <a href="https://leetcode.com/u/pk1662005/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LEETCODE-1C1830?style=flat-square&logo=leetcode&logoColor=D8CCF5" alt="LeetCode"/></a>
-
-<br/><br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- 02 / SELECTED WORK -->
@@ -67,7 +65,6 @@ I'm a full-stack developer intern at **MSKard Business Solutions** and an AI &am
 
 <details>
 <summary><b>MORE PROJECTS &nbsp;—&nbsp; 5 ADDITIONAL REPOSITORIES</b></summary>
-<br/>
 
 | Project | Summary | Stack |
 | :--- | :--- | :--- |
@@ -79,10 +76,8 @@ I'm a full-stack developer intern at **MSKard Business Solutions** and an AI &am
 
 </details>
 
-<br/>
-
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- 03 / STORM CITY (+ FOLDED TELEMETRY) -->
+<!-- 03 / STORM CITY (+ TELEMETRY) -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
 <a id="03--storm-city"></a>
@@ -96,23 +91,18 @@ I'm a full-stack developer intern at **MSKard Business Solutions** and an AI &am
   <a href="https://parthk0.github.io/ParthK0/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/EXPLORE_FLAT_VIEW-1C1830?style=flat-square" alt="Explore Flat View"/></a>&nbsp;
   <a href="https://parthk0.github.io/ParthK0/3d.html" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/FLY_AROUND_IN_3D-554780?style=flat-square&logo=three.js&logoColor=F0ABFC" alt="Fly around in 3D"/></a>&nbsp;
   <a href="https://github.com/ParthK0/ParthK0/issues/new?title=Add+my+car" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/ADD_YOUR_CAR-1C1830?style=flat-square&logo=github&logoColor=F0ABFC" alt="Add your car"/></a>
-</p>
-
-<p align="center">
+  <br/>
   <sub>Every tower is a day of my GitHub year. Lightning hits the busiest day, the red beacon marks the latest, and opening an issue titled <code>Add my car</code> puts your car on the road. Rebuilt every 6 hours.</sub>
 </p>
 
 <details open>
 <summary><b>TELEMETRY &nbsp;—&nbsp; WEEKLY ACTIVITY &amp; PRIMARY LANGUAGES</b></summary>
-<br/>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/stats.svg" width="100%" alt="Weekly activity and primary languages" />
 </p>
 
 </details>
-
-<br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- 04 / TECH STACK -->
@@ -123,41 +113,40 @@ I'm a full-stack developer intern at **MSKard Business Solutions** and an AI &am
 
 <table>
 <tr>
-<td width="33.3%" valign="top">
+<td width="33.3%" align="center" valign="top">
 
 **01 / LANGUAGES**
 
-`Python`  `TypeScript`
-`JavaScript`  `Java`  `SQL`
+`Python` · `TypeScript` · `JavaScript` · `Java` · `SQL`
 
 </td>
-<td width="33.3%" valign="top">
+<td width="33.3%" align="center" valign="top">
 
 **02 / FRAMEWORKS**
 
-<code>React&nbsp;19</code>  `Next.js`
-`Express`  `FastAPI`
-<code>Tailwind&nbsp;CSS</code>
+<code>React&nbsp;19</code> · `Next.js` · `Express` · `FastAPI` · <code>Tailwind&nbsp;CSS</code>
 
 </td>
-<td width="33.3%" valign="top">
+<td width="33.3%" align="center" valign="top">
 
 **03 / TOOLS**
 
-`OpenCV`  `PostgreSQL`
-`Supabase`  `Firebase`
-`Git`  <code>GitHub&nbsp;Actions</code>
+`OpenCV` · `PostgreSQL` · `Supabase` · `Firebase` · `Git` · <code>GitHub&nbsp;Actions</code>
 
 </td>
 </tr>
 </table>
 
-<br/>
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════════════════════════ -->
 
 ---
 
 <p align="center">
-  <a href="https://leetcode.com/u/pk1662005/" target="_blank" rel="noopener noreferrer">LeetCode</a> ·
-  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
-  <a href="mailto:parthkhowal222@gmail.com">Email</a>
+  <b>Parth Khowal</b> &nbsp;·&nbsp; AI &amp; Data Science (2024–2028) &nbsp;·&nbsp; Open to Internships &amp; Open Source
+  <br/><br/>
+  <a href="https://leetcode.com/u/pk1662005/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LEETCODE-1C1830?style=flat-square&logo=leetcode&logoColor=D8CCF5" alt="LeetCode"/></a>&nbsp;
+  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LINKEDIN-1C1830?style=flat-square&logo=linkedin&logoColor=D8CCF5" alt="LinkedIn"/></a>&nbsp;
+  <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-554780?style=flat-square&logo=gmail&logoColor=F0ABFC" alt="Email"/></a>
 </p>
