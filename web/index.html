@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Storm City 3D · ParthK0</title>
+  <style>
+    :root {
+      --bg: #0f0f15;
+      --panel: #14141c;
+      --panel-alt: #1a1a25;
+      --border: #2a2a3b;
+      --text: #f2f1f7;
+      --muted: #9a99b0;
+      --dim: #66657d;
+      --accent: #e2536f;
+      --silver: #dddce8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Top HUD */
+    .hud-top {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .brand {
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      pointer-events: auto;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+    }
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: auto;
+      justify-content: flex-end;
+    }
+    .btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .btn:hover, .btn.active {
+      color: var(--text);
+      border-color: var(--silver);
+      background: var(--panel-alt);
+    }
+    .btn-accent {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .btn-accent:hover {
+      background: var(--accent);
+      color: #0f0f15;
+    }
+
+    /* Stat strip */
+    .stats-row {
+      position: fixed;
+      top: 76px;
+      left: 20px;
+      display: flex;
+      gap: 8px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .stat-card {
+      background: rgba(20, 20, 28, 0.92);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      min-width: 96px;
+    }
+    .stat-card .k {
+      font-size: 8.5px;
+      color: var(--dim);
+      letter-spacing: 0.08em;
+    }
+    .stat-card .v {
+      margin-top: 2px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .stat-card .v.accent { color: var(--accent); }
+
+    /* Bottom District Weather Bar */
+    .hud-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(20, 20, 28, 0.95);
+      border-top: 1px solid var(--border);
+      padding: 10px 20px 12px;
+      z-index: 10;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: var(--dim);
+      letter-spacing: 0.09em;
+      margin-bottom: 8px;
+    }
+    .districts {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .district {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--dim);
+      padding: 7px 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .district:hover { background: #232333; }
+    .district.clear { border-left-color: var(--silver); }
+    .district.storm { border-left-color: var(--accent); border-color: var(--accent); }
+    .district.calm { border-left-color: #8b8aa3; }
+    .district .name {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .district .meta {
+      margin-top: 2px;
+      font-size: 8.5px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .district.storm .meta { color: var(--accent); }
+
+    /* Tooltip */
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--panel);
+      border: 1px solid var(--silver);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      font-size: 11px;
+      display: none;
+      z-index: 20;
+      min-width: 150px;
+    }
+    #tooltip .t-date { font-weight: 700; color: var(--text); }
+    #tooltip .t-meta { margin-top: 2px; font-size: 9.5px; color: var(--muted); }
+    #tooltip .t-strike { margin-top: 4px; font-size: 9.5px; color: var(--accent); font-weight: 700; }
+
+    /* Projected 3D strike labels */
+    #labels {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+    .strike-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      padding: 2px 6px;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 760px) {
+      .districts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-row { display: none; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="hud-top">
+    <div class="brand">
+      <h1>STORM CITY 3D</h1>
+      <p class="mono" id="subtitle">LOADING SKYLINE...</p>
+    </div>
+    <div class="controls mono">
+      <button class="btn active" data-cam="overview">OVERVIEW</button>
+      <button class="btn" data-cam="peak">PEAK DAY</button>
+      <button class="btn" data-cam="latest">LATEST</button>
+      <button class="btn" data-cam="street">STREET</button>
+      <button class="btn" id="orbit-toggle">AUTO-ORBIT: OFF</button>
+      <a class="btn btn-accent" href="https://github.com/ParthK0/ParthK0/issues/new?title=%5BSTRIKE%5D+Strike+the+City&labels=strike-city&body=Optional+date+(YYYY-MM-DD)+to+strike%3A+" target="_blank" rel="noopener">STRIKE</a>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="k mono">CONTRIBUTIONS</div><div class="v" id="st-total">—</div></div>
+    <div class="stat-card"><div class="k mono">LONGEST STREAK</div><div class="v" id="st-streak">—</div></div>
+    <div class="stat-card"><div class="k mono">BIGGEST DAY</div><div class="v accent" id="st-peak">—</div></div>
+  </div>
+
+  <div id="labels"></div>
+  <div id="tooltip" class="mono">
+    <div class="t-date" id="tt-date"></div>
+    <div class="t-meta" id="tt-meta"></div>
+    <div class="t-strike" id="tt-strike"></div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="bar-head mono">
+      <span>DRAG TO ORBIT · SCROLL TO ZOOM · CLICK TOWER OR DISTRICT TO FOCUS</span>
+      <span id="updated-stamp">DEPLOYMENT WEATHER</span>
+    </div>
+    <div class="districts" id="districts"></div>
+  </div>
+
+  <script src="./city-data.js"></script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    async function loadData() {
+      if (window.__STORM_CITY_DATA__) return window.__STORM_CITY_DATA__;
+      const res = await fetch("./city-data.json");
+      return await res.json();
+    }
+
+    const data = await loadData();
+    const { stats, weather, strikes, days, num_cols, num_rows, username } = data;
+
+    document.getElementById("subtitle").textContent =
+      `${username.toUpperCase()} · ${days.length}-DAY INTERACTIVE SKYLINE`;
+    document.getElementById("st-total").textContent = stats.total.toLocaleString();
+    document.getElementById("st-streak").textContent = `${stats.longest_streak}D`;
+    document.getElementById("st-peak").textContent = `${stats.peak_count} · ${stats.peak_label}`;
+    document.getElementById("updated-stamp").textContent =
+      `STRIKES: ${strikes.length} · UPDATED ${data.generated_at.slice(0, 16).replace("T", " ")} UTC`;
+
+    // Solid palette sampled from proflie.png
+    const PALETTE = {
+      bg: 0x0f0f15,
+      baseTop: 0x181822,
+      baseSide: 0x111119,
+      grid: 0x282838,
+      empty: 0x1f1f2d,
+      tiers: [0x3f3f54, 0x5d5c76, 0x8b8aa3, 0xb8b7c9, 0xdddce8],
+      edge: 0x0f0f15,
+      windowLit: 0xe5e4f0,
+      windowRed: 0xd95f76,
+      cloud: 0x212130,
+      stormCloud: 0x2a2232,
+      boltCore: 0xf5f4fa,
+      boltAccent: 0xe2536f,
+      rain: 0x45455c,
+      rainStorm: 0x994a5e,
+    };
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(PALETTE.bg);
+    scene.fog = new THREE.Fog(PALETTE.bg, 85, 210);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 400);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2 - 0.04;
+    controls.minDistance = 8;
+    controls.maxDistance = 125;
+    controls.autoRotate = false;
+    controls.autoRotateSpeed = 0.55;
+
+    // Flat crisp directional lighting (no neon washes)
+    const ambient = new THREE.AmbientLight(0xb8b7c9, 0.62);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(0xf2f1f7, 0.95);
+    keyLight.position.set(-28, 52, 24);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x6e6d88, 0.45);
+    rimLight.position.set(35, 20, -25);
+    scene.add(rimLight);
+
+    const flashLight = new THREE.PointLight(0xf5f4fa, 0, 50);
+    scene.add(flashLight);
+
+    // City grid helpers
+    const spacing = 1.28;
+    const widthX = num_cols * spacing;
+    const depthZ = num_rows * spacing;
+    const originX = -widthX / 2 + spacing / 2;
+    const originZ = -depthZ / 2 + spacing / 2;
+
+    const toWorld = (col, row, y = 0) =>
+      new THREE.Vector3(originX + col * spacing, y, originZ + row * spacing);
+
+    // Solid architectural base slab
+    const slabGeo = new THREE.BoxGeometry(widthX + 2.4, 1.35, depthZ + 2.4);
+    const slabMat = new THREE.MeshLambertMaterial({ color: PALETTE.baseSide });
+    const slab = new THREE.Mesh(slabGeo, slabMat);
+    slab.position.set(0, -0.68, 0);
+    scene.add(slab);
+
+    const topGeo = new THREE.PlaneGeometry(widthX + 2.38, depthZ + 2.38);
+    const topMat = new THREE.MeshLambertMaterial({ color: PALETTE.baseTop });
+    const topPlate = new THREE.Mesh(topGeo, topMat);
+    topPlate.rotation.x = -Math.PI / 2;
+    topPlate.position.y = 0.005;
+    scene.add(topPlate);
+
+    // District divider lines on base
+    const strikeByDate = new Map();
+    strikes.forEach((s) => strikeByDate.set(s.target_date, s));
+
+    const districtCenters = [];
+    const districtEl = document.getElementById("districts");
+    weather.forEach((dist, idx) => {
+      const cStart = Math.round((idx * num_cols) / weather.length);
+      const cEnd = Math.round(((idx + 1) * num_cols) / weather.length) - 1;
+      const midC = (cStart + Math.max(cStart, cEnd)) / 2;
+      const center = toWorld(midC, (num_rows - 1) / 2, 2);
+      districtCenters.push({ dist, center, cStart, cEnd });
+
+      if (idx > 0) {
+        const divX = originX + (cStart - 0.5) * spacing;
+        const pts = [new THREE.Vector3(divX, 0.04, -depthZ / 2 - 1.1), new THREE.Vector3(divX, 0.04, depthZ / 2 + 1.1)];
+        const line = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({ color: 0x3b3b50 })
+        );
+        scene.add(line);
+      }
+
+      const btn = document.createElement("button");
+      btn.className = `district ${dist.weather}`;
+      btn.innerHTML = `<div class="name">${dist.label}</div><div class="meta mono">${dist.weather.toUpperCase()} · ${dist.detail}</div>`;
+      btn.addEventListener("click", () => {
+        flyTo(
+          new THREE.Vector3(center.x + 8, 17, center.z + 24),
+          new THREE.Vector3(center.x, 3, center.z)
+        );
+      });
+      districtEl.appendChild(btn);
+    });
+
+    // Towers
+    const maxCount = Math.max(stats.peak_count, 1);
+    const towerMeshes = [];
+    const windowMeshes = [];
+    const edgeMat = new THREE.LineBasicMaterial({ color: PALETTE.edge, transparent: true, opacity: 0.45 });
+
+    let peakPos = new THREE.Vector3(0, 10, 0);
+    let latestPos = new THREE.Vector3(0, 2, 0);
+    const strikeAnchors = [];
+
+    const towerHeight = (cnt) => (cnt <= 0 ? 0.08 : 0.75 + Math.pow(cnt / maxCount, 0.68) * 18.5);
+    const getDistrictName = (col) => {
+      const hit = districtCenters.find((d) => col >= d.cStart && col <= d.cEnd);
+      return hit ? hit.dist.label : "CITY";
+    };
+
+    const seeded = (str) => {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    };
+
+    days.forEach((d) => {
+      const isPeak = d.date === stats.peak_date;
+      const isLatest = d.date === stats.latest_date;
+      const strike = strikeByDate.get(d.date);
+      const h = towerHeight(d.count);
+      const tier = isPeak ? 4 : Math.max(0, Math.min(3, (d.level || 1) - 1));
+      const color = d.count <= 0 ? PALETTE.empty : PALETTE.tiers[tier];
+
+      const geo = new THREE.BoxGeometry(0.98, h, 0.98);
+      const mat = new THREE.MeshLambertMaterial({ color });
+      const mesh = new THREE.Mesh(geo, mat);
+      const pos = toWorld(d.col, d.row, h / 2);
+      mesh.position.copy(pos);
+      mesh.userData = {
+        date: d.date,
+        count: d.count,
+        district: getDistrictName(d.col),
+        strike: strike ? strike.user : null,
+        baseColor: color,
+        topY: h,
+      };
+      scene.add(mesh);
+      towerMeshes.push(mesh);
+
+      if (d.count > 0) {
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+        mesh.add(edges);
+      }
+
+      let roofY = h;
+      if (d.count > 0 && (h >= 7.5 || isPeak)) {
+        const crownH = isPeak ? 1.4 : 0.85;
+        const crownGeo = new THREE.BoxGeometry(0.62, crownH, 0.62);
+        const crown = new THREE.Mesh(crownGeo, new THREE.MeshLambertMaterial({ color }));
+        crown.position.set(pos.x, h + crownH / 2, pos.z);
+        scene.add(crown);
+        roofY = h + crownH;
+      }
+
+      // Sparse solid window pixels on tall towers
+      if (h >= 3.2) {
+        const rows = Math.min(10, Math.floor((h - 0.6) / 1.15));
+        for (let r = 0; r < rows; r++) {
+          const sh = seeded(`${d.date}-${r}`);
+          if (sh % 3 === 0) continue;
+          const wColor = (strike && r % 2 === 0) || sh % 17 === 0 ? PALETTE.windowRed : PALETTE.windowLit;
+          const wm = new THREE.MeshBasicMaterial({ color: wColor });
+          const wp = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.3), wm);
+          const wy = 0.75 + r * 1.1;
+          wp.position.set(pos.x + (sh % 2 === 0 ? -0.22 : 0.22), wy, pos.z + 0.495);
+          scene.add(wp);
+          if (sh % 7 === 0) windowMeshes.push({ mat: wm, phase: (sh % 100) / 10 });
+        }
+      }
+
+      if (isPeak) {
+        const spireH = 3.2;
+        const spire = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.05, 0.09, spireH, 6),
+          new THREE.MeshBasicMaterial({ color: PALETTE.boltCore })
+        );
+        spire.position.set(pos.x, roofY + spireH / 2, pos.z);
+        scene.add(spire);
+        peakPos = new THREE.Vector3(pos.x, roofY + spireH, pos.z);
+      }
+
+      if (isLatest) {
+        const rodH = 2.0;
+        const rod = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.04, 0.04, rodH, 6),
+          new THREE.MeshBasicMaterial({ color: 0xb8b7c9 })
+        );
+        rod.position.set(pos.x, roofY + rodH / 2, pos.z);
+        scene.add(rod);
+        latestPos = new THREE.Vector3(pos.x, roofY + rodH, pos.z);
+      }
+
+      if (strike) {
+        strikeAnchors.push({ user: strike.user, pos: new THREE.Vector3(pos.x, roofY + 1.2, pos.z) });
+        const pin = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 10, 10),
+          new THREE.MeshBasicMaterial({ color: PALETTE.boltAccent })
+        );
+        pin.position.set(pos.x, roofY + 0.3, pos.z);
+        scene.add(pin);
+      }
+    });
+
+    // Latest-day blinking red beacon + expanding ring
+    const beacon = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 12, 12),
+      new THREE.MeshBasicMaterial({ color: PALETTE.boltAccent })
+    );
+    beacon.position.copy(latestPos);
+    scene.add(beacon);
+
+    const beaconRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.35, 0.48, 24),
+      new THREE.MeshBasicMaterial({ color: PALETTE.boltAccent, side: THREE.DoubleSide, transparent: true })
+    );
+    beaconRing.rotation.x = -Math.PI / 2;
+    beaconRing.position.copy(latestPos);
+    scene.add(beaconRing);
+
+    // Main 3D Lightning Bolt over peak tower
+    const buildBolt = (base, height, spread) => {
+      const group = new THREE.Group();
+      const segs = 8;
+      const pts = [];
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs;
+        const jx = i === 0 || i === segs ? 0 : Math.sin(i * 3.1) * spread;
+        const jz = i === 0 || i === segs ? 0 : Math.cos(i * 2.7) * (spread * 0.5);
+        pts.push(new THREE.Vector3(base.x + jx, base.y + height * (1 - t), base.z + jz));
+      }
+      const core = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({ color: PALETTE.boltCore })
+      );
+      group.add(core);
+      const offsetPts = pts.map((p) => new THREE.Vector3(p.x + 0.14, p.y, p.z + 0.08));
+      const accent = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(offsetPts),
+        new THREE.LineBasicMaterial({ color: PALETTE.boltAccent })
+      );
+      group.add(accent);
+      return group;
+    };
+
+    const mainBolt = buildBolt(peakPos, 15.5, 1.5);
+    scene.add(mainBolt);
+    flashLight.position.set(peakPos.x, peakPos.y + 4, peakPos.z + 2);
+
+    // Storm clouds over failing districts
+    const miniBolts = [];
+    districtCenters.forEach(({ dist, center }) => {
+      if (dist.weather !== "storm") return;
+      const cloudGroup = new THREE.Group();
+      const cMat = new THREE.MeshLambertMaterial({ color: 0x332638 });
+      const blocks = [
+        [0, 0, 0, 8.5, 1.5, 5.2],
+        [-2.2, 0.9, -0.4, 5.2, 1.3, 4.0],
+        [2.0, 0.8, 0.5, 4.8, 1.1, 3.8],
+      ];
+      blocks.forEach(([x, y, z, w, hh, dd]) => {
+        const geo = new THREE.BoxGeometry(w, hh, dd);
+        const m = new THREE.Mesh(geo, cMat);
+        m.position.set(x, y, z);
+        cloudGroup.add(m);
+        const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x8a4d60 }));
+        e.position.set(x, y, z);
+        cloudGroup.add(e);
+      });
+      cloudGroup.position.set(center.x, 26.5, center.z);
+      scene.add(cloudGroup);
+
+      const mb = buildBolt(new THREE.Vector3(center.x, 15, center.z), 11.2, 0.9);
+      scene.add(mb);
+      miniBolts.push(mb);
+    });
+
+    // Ambient distant solid flat clouds
+    const cloudMat = new THREE.MeshLambertMaterial({ color: PALETTE.cloud });
+    [[-24, 28, -14, 14], [10, 31, -18, 18], [30, 26, -12, 12]].forEach(([x, y, z, w]) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 1.4, 4.6), cloudMat);
+      m.position.set(x, y, z);
+      scene.add(m);
+    });
+
+    // Rain streaks
+    const rainCount = 360;
+    const rainPositions = new Float32Array(rainCount * 6);
+    for (let i = 0; i < rainCount; i++) {
+      const x = (Math.random() - 0.5) * 95;
+      const y = Math.random() * 42;
+      const z = (Math.random() - 0.5) * 32;
+      rainPositions[i * 6 + 0] = x;
+      rainPositions[i * 6 + 1] = y;
+      rainPositions[i * 6 + 2] = z;
+      rainPositions[i * 6 + 3] = x - 0.35;
+      rainPositions[i * 6 + 4] = y - 1.5;
+      rainPositions[i * 6 + 5] = z;
+    }
+    const rainGeo = new THREE.BufferGeometry();
+    rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPositions, 3));
+    const rain = new THREE.LineSegments(
+      rainGeo,
+      new THREE.LineBasicMaterial({ color: PALETTE.rain, transparent: true, opacity: 0.48 })
+    );
+    scene.add(rain);
+
+    // Camera presets & smooth lerp
+    const presets = {
+      overview: { pos: new THREE.Vector3(-16, 30, 62), target: new THREE.Vector3(0, 7, 0) },
+      peak: { pos: new THREE.Vector3(peakPos.x + 12, peakPos.y + 7, peakPos.z + 20), target: new THREE.Vector3(peakPos.x, peakPos.y * 0.65, peakPos.z) },
+      latest: { pos: new THREE.Vector3(latestPos.x + 10, latestPos.y + 10, latestPos.z + 16), target: latestPos.clone() },
+      street: { pos: new THREE.Vector3(-28, 5.5, 16), target: new THREE.Vector3(10, 5.5, 0) },
+    };
+
+    camera.position.copy(presets.overview.pos);
+    controls.target.copy(presets.overview.target);
+
+    let camGoal = null;
+    const flyTo = (pos, target) => {
+      camGoal = { pos: pos.clone(), target: target.clone() };
+    };
+
+    document.querySelectorAll("[data-cam]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-cam]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = presets[btn.dataset.cam];
+        if (p) flyTo(p.pos, p.target);
+      });
+    });
+
+    const orbitBtn = document.getElementById("orbit-toggle");
+    orbitBtn.addEventListener("click", () => {
+      controls.autoRotate = !controls.autoRotate;
+      orbitBtn.textContent = `AUTO-ORBIT: ${controls.autoRotate ? "ON" : "OFF"}`;
+      orbitBtn.classList.toggle("active", controls.autoRotate);
+    });
+
+    controls.addEventListener("start", () => { camGoal = null; });
+
+    // Raycast hover + click-to-focus
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(-10, -10);
+    const tooltip = document.getElementById("tooltip");
+    const ttDate = document.getElementById("tt-date");
+    const ttMeta = document.getElementById("tt-meta");
+    const ttStrike = document.getElementById("tt-strike");
+    let hovered = null;
+
+    window.addEventListener("pointermove", (e) => {
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(towerMeshes, false);
+      if (hovered) {
+        hovered.material.color.setHex(hovered.userData.baseColor);
+        hovered = null;
+      }
+      if (hits.length > 0) {
+        hovered = hits[0].object;
+        hovered.material.color.setHex(0xf2f1f7);
+        const u = hovered.userData;
+        ttDate.textContent = `${u.date} · ${u.count} commit${u.count === 1 ? "" : "s"}`;
+        ttMeta.textContent = `DISTRICT: ${u.district}`;
+        ttStrike.textContent = u.strike ? `⚡ STRUCK BY @${u.strike}` : "";
+        tooltip.style.display = "block";
+        tooltip.style.left = `${Math.min(window.innerWidth - 190, e.clientX + 14)}px`;
+        tooltip.style.top = `${Math.min(window.innerHeight - 130, e.clientY + 14)}px`;
+      } else {
+        tooltip.style.display = "none";
+      }
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target.closest(".hud-top, .hud-bottom")) return;
+      if (hovered) {
+        const p = hovered.position;
+        flyTo(new THREE.Vector3(p.x + 8, Math.max(8, hovered.userData.topY + 6), p.z + 14), new THREE.Vector3(p.x, hovered.userData.topY * 0.6, p.z));
+      }
+    });
+
+    // Strike pin HTML overlay
+    const labelsRoot = document.getElementById("labels");
+    const pinEls = strikeAnchors.map(({ user, pos }) => {
+      const el = document.createElement("div");
+      el.className = "strike-pin mono";
+      el.textContent = `@${user}`;
+      labelsRoot.appendChild(el);
+      return { el, pos };
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation loop
+    const clock = new THREE.Clock();
+    const proj = new THREE.Vector3();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      if (camGoal) {
+        camera.position.lerp(camGoal.pos, 0.06);
+        controls.target.lerp(camGoal.target, 0.06);
+        if (camera.position.distanceTo(camGoal.pos) < 0.15) camGoal = null;
+      }
+
+      // Main lightning flash cycle
+      const cyc = t % 5.8;
+      const strikeOn = (cyc < 0.18) || (cyc > 4.2 && cyc < 4.35) || (cyc > 4.46 && cyc < 4.62);
+      mainBolt.visible = strikeOn;
+      flashLight.intensity = strikeOn ? 8.5 : 0;
+
+      // Mini storm district bolts
+      const miniOn = (t % 4.6) < 0.16;
+      miniBolts.forEach((b) => { b.visible = miniOn; });
+
+      // Beacon pulse
+      const bp = 0.55 + 0.45 * Math.sin(t * 4.2);
+      beacon.scale.setScalar(0.85 + bp * 0.35);
+      const rp = (t * 0.75) % 1;
+      beaconRing.scale.setScalar(1 + rp * 4.2);
+      beaconRing.material.opacity = (1 - rp) * 0.85;
+
+      // Flicker sparse windows
+      windowMeshes.forEach(({ mat, phase }) => {
+        const on = Math.sin(t * 1.3 + phase) > -0.6;
+        mat.opacity = on ? 1 : 0.25;
+        mat.transparent = true;
+      });
+
+      // Rain fall
+      const rpArr = rainGeo.attributes.position.array;
+      for (let i = 0; i < rainCount; i++) {
+        rpArr[i * 6 + 1] -= 0.42;
+        rpArr[i * 6 + 4] -= 0.42;
+        rpArr[i * 6 + 0] -= 0.09;
+        rpArr[i * 6 + 3] -= 0.09;
+        if (rpArr[i * 6 + 1] < 0) {
+          const y = 36 + Math.random() * 10;
+          const x = (Math.random() - 0.5) * 95;
+          rpArr[i * 6 + 0] = x;
+          rpArr[i * 6 + 1] = y;
+          rpArr[i * 6 + 3] = x - 0.35;
+          rpArr[i * 6 + 4] = y - 1.5;
+        }
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+
+      controls.update();
+      renderer.render(scene, camera);
+
+      // Update projected strike pins
+      pinEls.forEach(({ el, pos }) => {
+        proj.copy(pos).project(camera);
+        if (proj.z > 1) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+        el.style.left = `${(proj.x * 0.5 + 0.5) * window.innerWidth}px`;
+        el.style.top = `${(-proj.y * 0.5 + 0.5) * window.innerHeight}px`;
+      });
+    }
+    animate();
+  </script>
+</body>
+</html>

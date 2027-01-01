@@ -1026,6 +1026,36 @@ def main() -> None:
     }
     (out_dir / "city-stats.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
+    # Export full city dataset for the interactive 3D viewer (both JSON and JS for file:// support)
+    first_date = dt.date.fromisoformat(days[0]["date"])
+    first_row = (first_date.weekday() + 1) % 7
+    days_by_date = {d["date"]: d for d in days}
+    enriched_days = []
+    max_col = 0
+    for i, d in enumerate(days):
+        offset = first_row + i
+        col = offset // 7
+        row = offset % 7
+        max_col = max(max_col, col)
+        enriched_days.append({**d, "col": col, "row": row})
+    resolved_strikes = []
+    for s in strikes[-12:]:
+        tdate = pick_strike_target(s, days_by_date, days)
+        resolved_strikes.append({**s, "target_date": tdate})
+    city_data = {
+        "username": args.username,
+        "generated_at": summary["generated_at"],
+        "num_cols": max_col + 1,
+        "num_rows": 7,
+        "stats": stats,
+        "weather": weather,
+        "strikes": resolved_strikes,
+        "days": enriched_days,
+    }
+    city_json = json.dumps(city_data)
+    (out_dir / "city-data.json").write_text(city_json + "\n", encoding="utf-8")
+    (out_dir / "city-data.js").write_text(f"window.__STORM_CITY_DATA__ = {city_json};\n", encoding="utf-8")
+
     print(
         f"Built {svg_path}: {stats['total']} contributions, "
         f"{stats['longest_streak']}d longest streak, "

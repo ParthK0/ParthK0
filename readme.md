@@ -215,23 +215,21 @@ Full-stack quantitative research and analytics platform built on Next.js with Ty
 <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/divider.svg?v=4" width="100%" alt=""/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- STORM CITY, CONTRIBUTION SNAKE & TOP LANGUAGES -->
+<!-- STORM CITY & TOP LANGUAGES -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
-## ⚡ &nbsp;Storm City & Activity
+## ⚡ &nbsp;Storm City
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/city.svg" alt="Storm City - 365-day GitHub contribution skyline with deployment weather" width="100%"/>
+<a href="https://parthk0.github.io/ParthK0/"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/city.svg" alt="Storm City - 365-day GitHub contribution skyline with deployment weather" width="100%"/></a>
 
 <br/>
 
-<a href="https://github.com/ParthK0/ParthK0/issues/new?title=%5BSTRIKE%5D+Strike+the+City&labels=strike-city&body=Optional+date+(YYYY-MM-DD)+to+strike%3A+"><img src="https://img.shields.io/badge/Strike_the_City-E2536F?style=flat-square&logo=github&logoColor=white" alt="Strike the City"/></a>&nbsp;
-<sub>Open an issue to drop lightning on a tower and pin your <code>@username</code> on the skyline.</sub>
+<a href="https://parthk0.github.io/ParthK0/"><img src="https://img.shields.io/badge/Explore_in_3D-1A1A25?style=flat-square&logo=three.js&logoColor=white" alt="Explore in 3D"/></a>&nbsp;
+<a href="https://github.com/ParthK0/ParthK0/issues/new?title=%5BSTRIKE%5D+Strike+the+City&labels=strike-city&body=Optional+date+(YYYY-MM-DD)+to+strike%3A+"><img src="https://img.shields.io/badge/Strike_the_City-E2536F?style=flat-square&logo=github&logoColor=white" alt="Strike the City"/></a>
 
-<br/><br/>
-
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/ocean.svg" alt="Contribution Snake" width="95%"/>
+<sub>Click the city to orbit it in 3D, or open an issue to drop lightning on a tower and pin your <code>@username</code>.</sub>
 
 <br/><br/>
 
