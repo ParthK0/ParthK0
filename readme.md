@@ -215,12 +215,21 @@ Full-stack quantitative research and analytics platform built on Next.js with Ty
 <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/main/assets/divider.svg?v=4" width="100%" alt=""/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- CONTRIBUTION SNAKE & TOP LANGUAGES -->
+<!-- STORM CITY, CONTRIBUTION SNAKE & TOP LANGUAGES -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
-## 🐍 &nbsp;Activity & Languages
+## ⚡ &nbsp;Storm City & Activity
 
 <div align="center">
+
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/city.svg" alt="Storm City - 365-day GitHub contribution skyline with deployment weather" width="100%"/>
+
+<br/>
+
+<a href="https://github.com/ParthK0/ParthK0/issues/new?title=%5BSTRIKE%5D+Strike+the+City&labels=strike-city&body=Optional+date+(YYYY-MM-DD)+to+strike%3A+"><img src="https://img.shields.io/badge/Strike_the_City-E2536F?style=flat-square&logo=github&logoColor=white" alt="Strike the City"/></a>&nbsp;
+<sub>Open an issue to drop lightning on a tower and pin your <code>@username</code> on the skyline.</sub>
+
+<br/><br/>
 
 <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/ocean.svg" alt="Contribution Snake" width="95%"/>
 
