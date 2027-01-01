@@ -1,38 +1,33 @@
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- EDITORIAL MASTHEAD BANNER -->
+<!-- ANIMATED NAME BANNER -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/parth-khowal-a37903294/" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/banner.svg" width="100%" alt="Parth Khowal — AI & Data Science, Computer Vision, Full-Stack Systems" /></a>
+  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/banner.svg" width="100%" alt="Parth Khowal" />
 </p>
 
 <!-- Section Quick-Jump Navigation -->
 <p align="center">
-  <a href="#01--profile"><img src="https://img.shields.io/badge/01_PROFILE-1C1830?style=flat-square&labelColor=0D1117" alt="01 Profile"/></a>&nbsp;
+  <a href="#01--about-me"><img src="https://img.shields.io/badge/01_ABOUT-1C1830?style=flat-square&labelColor=0D1117" alt="01 About"/></a>&nbsp;
   <a href="#02--selected-work"><img src="https://img.shields.io/badge/02_WORK-1C1830?style=flat-square&labelColor=0D1117" alt="02 Work"/></a>&nbsp;
   <a href="#03--storm-city"><img src="https://img.shields.io/badge/03_STORM_CITY-554780?style=flat-square&labelColor=0D1117" alt="03 Storm City"/></a>&nbsp;
-  <a href="#04--telemetry"><img src="https://img.shields.io/badge/04_TELEMETRY-1C1830?style=flat-square&labelColor=0D1117" alt="04 Telemetry"/></a>&nbsp;
-  <a href="#05--tech-stack"><img src="https://img.shields.io/badge/05_STACK-1C1830?style=flat-square&labelColor=0D1117" alt="05 Stack"/></a>
+  <a href="#04--tech-stack"><img src="https://img.shields.io/badge/04_STACK-1C1830?style=flat-square&labelColor=0D1117" alt="04 Stack"/></a>
 </p>
 
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- 01 / PROFILE -->
+<!-- 01 / ABOUT ME -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
-<a id="01--profile"></a>
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-01.svg" width="100%" alt="01 Profile"/>
+<a id="01--about-me"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-01.svg" width="100%" alt="01 About Me"/>
 
 <br/>
 
-<table>
-<tr>
-<td width="58%" valign="top">
+Hi, I'm **Parth**. I like taking an idea all the way to something people can use, especially where AI meets full-stack engineering. Lately that has meant face recognition, fintech and open source.
 
-AI &amp; Data Science undergraduate at **Galgotias University** building end-to-end systems at the intersection of **computer vision, machine learning, and full-stack web engineering**.
-
-Focused on taking ideas from prototype to deployment — from real-time facial recognition engines to AI-powered civic and quantitative platforms.
+I'm a full-stack developer intern at **MSKard Business Solutions** and an AI &amp; Data Science student (**2024–2028**). Open to internships.
 
 <br/>
 
@@ -40,22 +35,7 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 <a href="mailto:parthkhowal222@gmail.com"><img src="https://img.shields.io/badge/EMAIL-1C1830?style=flat-square&logo=gmail&logoColor=D8CCF5" alt="Email"/></a>&nbsp;
 <a href="https://leetcode.com/u/pk1662005/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LEETCODE-1C1830?style=flat-square&logo=leetcode&logoColor=D8CCF5" alt="LeetCode"/></a>
 
-</td>
-<td width="42%" valign="top">
-
-| Field | Value |
-| :--- | :--- |
-| **Role** | AI &amp; Systems Developer |
-| **Education** | B.Tech AI &amp; DS, Galgotias Univ. |
-| **Focus** | Computer Vision · Intelligent Web |
-| **Currently** | Systems Design · Full-Stack |
-| **Location** | India |
-
-</td>
-</tr>
-</table>
-
-<br/>
+<br/><br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
 <!-- 02 / SELECTED WORK -->
@@ -102,7 +82,7 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- 03 / STORM CITY -->
+<!-- 03 / STORM CITY (+ FOLDED TELEMETRY) -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
 <a id="03--storm-city"></a>
@@ -122,64 +102,51 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
   <sub>Every tower is a day of my GitHub year. Lightning hits the busiest day, the red beacon marks the latest, and opening an issue titled <code>Add my car</code> puts your car on the road. Rebuilt every 6 hours.</sub>
 </p>
 
+<details>
+<summary><b>TELEMETRY &nbsp;—&nbsp; WEEKLY ACTIVITY &amp; PRIMARY LANGUAGES</b></summary>
 <br/>
-
-<!-- ═══════════════════════════════════════════════════════════ -->
-<!-- 04 / TELEMETRY -->
-<!-- ═══════════════════════════════════════════════════════════ -->
-
-<a id="04--telemetry"></a>
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-04.svg" width="100%" alt="04 Telemetry"/>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/stats.svg" width="100%" alt="GitHub Telemetry Spec Sheet — contributions, streak, 12-week velocity, and primary languages" />
+  <img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/stats.svg" width="100%" alt="Weekly activity and primary languages" />
 </p>
+
+</details>
 
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- 05 / TECH STACK -->
+<!-- 04 / TECH STACK -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 
-<a id="05--tech-stack"></a>
-<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-05.svg" width="100%" alt="05 Tech Stack"/>
+<a id="04--tech-stack"></a>
+<img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/section-04.svg" width="100%" alt="04 Tech Stack"/>
 
 <table>
 <tr>
-<td width="25%" valign="top">
+<td width="33.3%" valign="top">
 
-**01 / CORE**
+**01 / LANGUAGES**
 
-`Python`  `Java`
-`TypeScript`  `JavaScript`
-
-</td>
-<td width="25%" valign="top">
-
-**02 / VISION &amp; ML**
-
-`OpenCV`  `FaceNet`
-<code>scikit&#8209;learn</code>  `NumPy`
-`Pandas`  <code>Gemini&nbsp;AI</code>
+`Python`  `TypeScript`
+`JavaScript`  `Java`  `SQL`
 
 </td>
-<td width="25%" valign="top">
+<td width="33.3%" valign="top">
 
-**03 / WEB &amp; API**
+**02 / FRAMEWORKS**
 
 <code>React&nbsp;19</code>  `Next.js`
-<code>Tailwind&nbsp;CSS</code>  `FastAPI`
-`Node.js`  `WebRTC`  `Zod`
+`Express`  `FastAPI`
+<code>Tailwind&nbsp;CSS</code>
 
 </td>
-<td width="25%" valign="top">
+<td width="33.3%" valign="top">
 
-**04 / DATA &amp; OPS**
+**03 / TOOLS**
 
-`PostgreSQL`  `MySQL`
-`SQLite`  `Firebase`
-`GCP`  <code>GitHub&nbsp;Actions</code>
-`Playwright`  `Vercel`
+`OpenCV`  `PostgreSQL`
+`Supabase`  `Firebase`
+`Git`  <code>GitHub&nbsp;Actions</code>
 
 </td>
 </tr>
@@ -190,7 +157,7 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
 ---
 
 <p align="center">
-  <a href="https://github.com/ParthK0" target="_blank" rel="noopener noreferrer">ParthK0</a> ·
+  <a href="https://leetcode.com/u/pk1662005/" target="_blank" rel="noopener noreferrer">LeetCode</a> ·
   <a href="https://www.linkedin.com/in/parth-khowal-a37903294/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
   <a href="mailto:parthkhowal222@gmail.com">Email</a>
 </p>
