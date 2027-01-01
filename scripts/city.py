@@ -22,7 +22,7 @@ dates = sorted(days)
 start = dates[0] - dt.timedelta((dates[0].weekday() + 1) % 7)
 total, peak = sum(days.values()), max(days.values()) or 1
 best = max(dates, key=days.get)
-W, H, TW, TH, OX, OY = 1100, 730, 17, 9, 125, 150
+W, H, TW, TH, OX, OY = 1100, 630, 17, 8, 125, 118
 random.seed(3)
 
 def pos(d):
@@ -131,9 +131,9 @@ city.append(road(7.6, 6, 17, guests))
 for week in range(2, weeks, 3):
     city.append(tree(*at(week, 9), random.Random(week)))
 
-LANDMARKS = [("AetherFace", "FaceRecognitionJavaFX", "#67E8F9", 500, 255),
-             ("PROBE", None, "#FBBF24", 650, 330),
-             ("AlphaForge", "AlphaForge", "#86EFAC", 800, 405)]
+LANDMARKS = [("AetherFace", "FaceRecognitionJavaFX", "#67E8F9", 500, 221),
+             ("PROBE", None, "#FBBF24", 650, 296),
+             ("AlphaForge", "AlphaForge", "#86EFAC", 800, 371)]
 for name, repo, color, x, y in LANDMARKS:
     art = poly([(x, y-14), (x+30, y), (x, y+14), (x-30, y)], "#231E38", f'stroke="{color}"')
     if name == "AetherFace":  # watchtower with a scanning eye
@@ -184,8 +184,8 @@ open(out, "w").write(f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" he
 <circle class="t" cx="{tx:.0f}" cy="{ty:.0f}" r="4" fill="#E5484D"/>
 <text x="1070" y="56" text-anchor="end" font-size="30" font-weight="800">Storm City</text>
 <text x="1070" y="86" text-anchor="end" font-size="16">{total:,} contributions in the last year</text>
-<text x="40" y="660" font-size="16">Longest streak: {longest} days</text>
-<text x="40" y="688" font-size="16">Lightning strikes {best:%d %B %Y}: {days[best]} contributions</text>
+<text x="40" y="572" font-size="16">Longest streak: {longest} days</text>
+<text x="40" y="600" font-size="16">Lightning strikes {best:%d %B %Y}: {days[best]} contributions</text>
 <text x="1070" y="112" text-anchor="end" font-size="13" opacity=".7">Updated {dt.datetime.now(dt.timezone.utc):%d %b %Y, %H:%M} UTC</text>
 </svg>''')
 print(total, longest, best, days[best])

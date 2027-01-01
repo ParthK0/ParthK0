@@ -10,8 +10,7 @@ Outputs into --out-dir:
   - banner.svg
   - stats.svg
   - project-01.svg, project-02.svg, project-03.svg
-  - receipt.svg
-  - section-01.svg .. section-06.svg
+  - section-01.svg .. section-05.svg
 """
 
 from __future__ import annotations
@@ -39,8 +38,8 @@ P = {
     "border": "#2E2845",
     "border_hi": "#554780",
     "text": "#ECEAF6",
-    "muted": "#A8A2C0",
-    "dim": "#7A68AE",
+    "muted": "#C2B9E3",
+    "dim": "#A8A2C0",
     "ash": "#A996DB",
     "silver": "#D8CCF5",
     "slate": "#554780",
@@ -204,58 +203,45 @@ def svg_wrap(w: int, h: int, label: str, body: str, extra_style: str = "") -> st
 # ---------------------------------------------------------------------------
 
 def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) -> str:
-    W, H = 1200, 224
+    W, H = 1200, 192
     parts = [
         f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["bg"]}"/>',
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
         # Left vertical structural index bar
         f'<rect x="0" y="0" width="6" height="{H}" fill="{P["accent"]}"/>',
         # Top hairline metadata strip
-        f'<rect x="6" y="0" width="{W - 6}" height="34" fill="{P["panel"]}"/>',
-        f'<line x1="6" y1="34" x2="{W}" y2="34" stroke="{P["border"]}" stroke-width="1"/>',
-        f'<text x="34" y="21" class="mono" font-size="9.5" fill="{P["muted"]}" letter-spacing="0.12em">PROFILE / {esc(username.upper())} · GALGOTIAS UNIVERSITY · INDIA</text>',
-        f'<rect x="{W - 290}" y="12" width="6" height="6" fill="{P["accent"]}" class="blink"/>',
-        f'<text x="{W - 276}" y="20" class="mono" font-size="9.2" fill="{P["silver"]}" letter-spacing="0.06em">LAST PUSH · {esc(meta["latest_repo"].split("/")[-1].upper())} ({esc(meta["latest_sha"])})</text>',
-        # Name block
+        f'<rect x="6" y="0" width="{W - 6}" height="36" fill="{P["panel"]}"/>',
+        f'<line x1="6" y1="36" x2="{W}" y2="36" stroke="{P["border"]}" stroke-width="1"/>',
+        f'<text x="34" y="22" class="mono" font-size="11" fill="{P["muted"]}" letter-spacing="0.1em">PROFILE / {esc(username.upper())} · GALGOTIAS UNIVERSITY · INDIA</text>',
+        f'<rect x="{W - 305}" y="14" width="7" height="7" fill="{P["accent"]}" class="blink"/>',
+        f'<text x="{W - 290}" y="22" class="mono" font-size="11" fill="{P["silver"]}" letter-spacing="0.05em">LAST PUSH · {esc(meta["latest_repo"].split("/")[-1].upper())} ({esc(meta["latest_sha"])})</text>',
+        # Name block & field (no repeated telemetry stats)
         f'<text x="34" y="114" class="sans" font-weight="900" font-size="60" fill="{P["text"]}" letter-spacing="-0.02em">PARTH KHOWAL</text>',
-        f'<text x="36" y="144" class="mono" font-size="13" fill="{P["ash"]}" letter-spacing="0.1em">AI &amp; DATA SCIENCE  ·  COMPUTER VISION  ·  FULL-STACK SYSTEMS</text>',
-        # Bottom compact telemetry line inside banner
-        f'<line x1="34" y1="170" x2="770" y2="170" stroke="{P["border"]}" stroke-width="1"/>',
-        f'<text x="34" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">CONTRIBUTIONS</text>',
-        f'<text x="142" y="194" class="mono" font-size="10.5" font-weight="700" fill="{P["text"]}">{stats["total"]:,}</text>',
-        f'<text x="218" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">STREAK</text>',
-        f'<text x="275" y="194" class="mono" font-size="10.5" font-weight="700" fill="{P["text"]}">{stats["longest_streak"]}D MAX</text>',
-        f'<text x="348" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">REPOS</text>',
-        f'<text x="398" y="194" class="mono" font-size="10.5" font-weight="700" fill="{P["text"]}">{meta["public_repos"]}</text>',
-        f'<text x="448" y="194" class="mono" font-size="10" fill="{P["dim"]}" letter-spacing="0.08em">PEAK</text>',
-        f'<text x="492" y="194" class="mono" font-size="10.5" font-weight="700" fill="{P["accent"]}">{stats["peak_count"]} ({esc(stats["peak_label"])})</text>',
+        f'<text x="36" y="148" class="mono" font-size="14" fill="{P["silver"]}" letter-spacing="0.09em">AI &amp; DATA SCIENCE  ·  COMPUTER VISION  ·  FULL-STACK SYSTEMS</text>',
     ]
 
-    # Right-side crisp solid geometric skyline + neural grid motif (no neon, no glow)
-    gx, gy, gw, gh = 815, 34, 385, 190
+    # Right-side crisp solid geometric skyline motif
+    gx, gy, gw, gh = 815, 36, 385, 156
     parts.append(f'<line x1="{gx}" y1="{gy}" x2="{gx}" y2="{H}" stroke="{P["border"]}" stroke-width="1"/>')
     parts.append(f'<rect x="{gx + 1}" y="{gy + 1}" width="{gw - 2}" height="{gh - 2}" fill="{P["panel"]}"/>')
-    # Subtle dot matrix
     for ix in range(13):
-        for iy in range(6):
+        for iy in range(5):
             dx = gx + 24 + ix * 28
-            dy = gy + 24 + iy * 28
+            dy = gy + 24 + iy * 26
             parts.append(f'<rect x="{dx - 1}" y="{dy - 1}" width="2" height="2" fill="{P["border_hi"]}" opacity="0.6"/>')
 
-    # Solid stepped mini-skyline inspired by Storm City
-    bar_heights = [26, 44, 32, 68, 52, 118, 86, 60, 94, 48, 72, 38, 82, 54, 40]
+    bar_heights = [22, 38, 28, 58, 44, 96, 72, 50, 78, 40, 62, 32, 68, 46, 34]
     bar_w = 18
-    base_y = H - 22
+    base_y = H - 18
     for i, bh in enumerate(bar_heights):
         bx = gx + 24 + i * 22.5
-        col = P["accent"] if i == 5 else (P["ash"] if bh >= 80 else (P["slate"] if bh >= 50 else "#2E2E40"))
+        col = P["accent"] if i == 5 else (P["ash"] if bh >= 70 else (P["slate"] if bh >= 44 else "#2E2E40"))
         parts.append(f'<rect x="{bx:.1f}" y="{base_y - bh}" width="{bar_w}" height="{bh}" fill="{col}"/>')
         if i == 5:
-            parts.append(f'<line x1="{bx + bar_w / 2:.1f}" y1="{base_y - bh}" x2="{bx + bar_w / 2:.1f}" y2="{base_y - bh - 26}" stroke="{P["silver"]}" stroke-width="1.4"/>')
-            parts.append(f'<circle cx="{bx + bar_w / 2:.1f}" cy="{base_y - bh - 26}" r="2.8" fill="{P["text"]}"/>')
+            parts.append(f'<line x1="{bx + bar_w / 2:.1f}" y1="{base_y - bh}" x2="{bx + bar_w / 2:.1f}" y2="{base_y - bh - 20}" stroke="{P["silver"]}" stroke-width="1.4"/>')
+            parts.append(f'<circle cx="{bx + bar_w / 2:.1f}" cy="{base_y - bh - 20}" r="2.8" fill="{P["text"]}"/>')
 
-    # Minimal coordinate label (right-aligned so it never touches peak spire)
-    parts.append(f'<text x="{W - 24}" y="{gy + 22}" text-anchor="end" class="mono" font-size="8.5" fill="{P["dim"]}" letter-spacing="0.1em">SYS.INDEX / 2026–2027</text>')
+    parts.append(f'<text x="{W - 24}" y="{gy + 22}" text-anchor="end" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">SYS.INDEX / 2026–2027</text>')
     parts.append(f'<line x1="{gx + 24}" y1="{base_y}" x2="{W - 24}" y2="{base_y}" stroke="{P["border_hi"]}" stroke-width="1"/>')
 
     extra_css = (
@@ -266,21 +252,21 @@ def render_banner(username: str, stats: dict[str, Any], meta: dict[str, Any]) ->
 
 
 # ---------------------------------------------------------------------------
-# 2. Section Header Bars (section-01..06.svg)
+# 2. Section Header Bars (section-01..05.svg)
 # ---------------------------------------------------------------------------
 
 def render_section_header(num: str, title: str, subtitle: str = "") -> str:
-    W, H = 1200, 38
+    W, H = 1200, 40
     body = [
         f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["bg"]}"/>',
-        f'<rect x="0" y="10" width="32" height="20" fill="{P["accent"]}"/>',
-        f'<text x="16" y="23.5" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="{P["bg"]}">{esc(num)}</text>',
-        f'<text x="44" y="24" class="sans" font-size="13.5" font-weight="800" fill="{P["text"]}" letter-spacing="0.12em">{esc(title)}</text>',
+        f'<rect x="0" y="9" width="34" height="22" fill="{P["accent"]}"/>',
+        f'<text x="17" y="24" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="{P["bg"]}">{esc(num)}</text>',
+        f'<text x="46" y="25" class="sans" font-size="14.5" font-weight="800" fill="{P["text"]}" letter-spacing="0.12em">{esc(title)}</text>',
     ]
-    rule_x = 56 + len(title) * 10.6
+    rule_x = 60 + len(title) * 11.4
     if subtitle:
-        body.append(f'<text x="{W}" y="23" text-anchor="end" class="mono" font-size="9" fill="{P["dim"]}" letter-spacing="0.09em">{esc(subtitle)}</text>')
-        rule_end = max(rule_x + 40, W - len(subtitle) * 6.5 - 16)
+        body.append(f'<text x="{W}" y="24" text-anchor="end" class="mono" font-size="10.5" fill="{P["dim"]}" letter-spacing="0.08em">{esc(subtitle)}</text>')
+        rule_end = max(rule_x + 40, W - len(subtitle) * 7.4 - 16)
     else:
         rule_end = W
     body.append(f'<line x1="{rule_x:.1f}" y1="20" x2="{rule_end:.1f}" y2="20" stroke="{P["border"]}" stroke-width="1"/>')
@@ -312,14 +298,14 @@ def render_stats_sheet(days: list[dict[str, Any]], stats: dict[str, Any], meta: 
         parts.append(f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" fill="{P["panel_alt"]}" stroke="{P["border"]}" stroke-width="1"/>')
         if i == 3:
             parts.append(f'<rect x="{tx}" y="{ty}" width="3" height="{th}" fill="{P["accent"]}"/>')
-        parts.append(f'<text x="{tx + 14}" y="{ty + 24}" class="mono" font-size="8.8" fill="{P["dim"]}" letter-spacing="0.09em">{esc(k)}</text>')
+        parts.append(f'<text x="{tx + 14}" y="{ty + 25}" class="mono" font-size="10.5" font-weight="700" fill="{P["dim"]}" letter-spacing="0.08em">{esc(k)}</text>')
         parts.append(f'<text x="{tx + 14}" y="{ty + 62}" class="sans" font-size="32" font-weight="800" fill="{col}">{esc(v)}</text>')
-        parts.append(f'<text x="{tx + 14}" y="{ty + 84}" class="mono" font-size="8.8" fill="{P["muted"]}" letter-spacing="0.05em">{esc(sub)}</text>')
+        parts.append(f'<text x="{tx + 14}" y="{ty + 85}" class="mono" font-size="10" fill="{P["muted"]}" letter-spacing="0.04em">{esc(sub)}</text>')
 
     # Middle column: Economist-style 12-week commit velocity chart
     cx, cy, cw, ch = 428, 18, 434, 212
     parts.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" fill="{P["panel_alt"]}" stroke="{P["border"]}" stroke-width="1"/>')
-    parts.append(f'<text x="{cx + 16}" y="{cy + 24}" class="mono" font-size="9" font-weight="700" fill="{P["muted"]}" letter-spacing="0.09em">WEEKLY VELOCITY · LAST 12 WEEKS</text>')
+    parts.append(f'<text x="{cx + 16}" y="{cy + 25}" class="mono" font-size="10.5" font-weight="700" fill="{P["muted"]}" letter-spacing="0.08em">WEEKLY VELOCITY · LAST 12 WEEKS</text>')
 
     # Bucket last 84 days into 12 weeks
     recent = days[-84:]
@@ -349,16 +335,16 @@ def render_stats_sheet(days: list[dict[str, Any]], stats: dict[str, Any], meta: 
         # Week label every 2 weeks
         if i % 2 == 0 or i == 11:
             lbl = f"W{i + 1:02d}"
-            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{chart_y + chart_h + 18}" text-anchor="middle" class="mono" font-size="8" fill="{P["dim"]}">{lbl}</text>')
+            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{chart_y + chart_h + 19}" text-anchor="middle" class="mono" font-size="9.5" fill="{P["dim"]}">{lbl}</text>')
         if i == peak_wi and val > 0:
-            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{max(chart_y + 8, by - 5):.1f}" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="{P["accent"]}">{val}</text>')
+            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{max(chart_y + 10, by - 6):.1f}" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="{P["accent"]}">{val}</text>')
 
     parts.append(f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in trend_pts)}" fill="none" stroke="{P["text"]}" stroke-width="1.2" opacity="0.55"/>')
 
     # Right column: Top Languages segmented horizontal bar matrix
     lx, ly, lw, lh = 876, 18, 304, 212
     parts.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" fill="{P["panel_alt"]}" stroke="{P["border"]}" stroke-width="1"/>')
-    parts.append(f'<text x="{lx + 16}" y="{ly + 24}" class="mono" font-size="9" font-weight="700" fill="{P["muted"]}" letter-spacing="0.09em">PRIMARY LANGUAGES · BY REPO</text>')
+    parts.append(f'<text x="{lx + 16}" y="{ly + 25}" class="mono" font-size="10.5" font-weight="700" fill="{P["muted"]}" letter-spacing="0.08em">PRIMARY LANGUAGES · BY REPO</text>')
 
     lang_colors = [P["silver"], P["accent"], P["slate"], "#3B3B4F"]
     # Combined stacked solid bar
@@ -380,9 +366,12 @@ def render_stats_sheet(days: list[dict[str, Any]], stats: dict[str, Any], meta: 
         parts.append(f'<rect x="{lx + 16}" y="{ry + 7}" width="{lw - 32}" height="3" fill="{P["bg"]}"/>')
         parts.append(f'<rect x="{lx + 16}" y="{ry + 7}" width="{(lw - 32) * pct / 100:.1f}" height="3" fill="{col}"/>')
 
+    repo_footer = f'{meta["public_repos"]} PUBLIC REPOS'
+    if meta["total_stars"] > 0:
+        repo_footer += f' · {meta["total_stars"]} STARS'
     parts.append(
-        f'<text x="{lx + 16}" y="{ly + lh - 12}" class="mono" font-size="8.2" fill="{P["dim"]}" letter-spacing="0.06em">'
-        f'{meta["public_repos"]} PUBLIC REPOS · {meta["total_stars"]} STARS · SELF-HOSTED</text>'
+        f'<text x="{lx + 16}" y="{ly + lh - 11}" class="mono" font-size="9.5" fill="{P["dim"]}" letter-spacing="0.05em">'
+        f'{repo_footer} · SELF-HOSTED</text>'
     )
     return svg_wrap(W, H, "GitHub Telemetry Spec Sheet", "\n".join(parts))
 
@@ -410,12 +399,12 @@ def render_project_card(
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
         f'<rect x="0" y="0" width="{W}" height="3" fill="{bar_col}"/>',
         # Index + status
-        f'<text x="18" y="26" class="mono" font-size="9.5" font-weight="700" fill="{bar_col}" letter-spacing="0.1em">{esc(num)}</text>',
-        f'<text x="{W - 18}" y="26" text-anchor="end" class="mono" font-size="8.6" font-weight="700" fill="{status_col}" letter-spacing="0.08em">{esc(status)}</text>',
-        f'<line x1="18" y1="36" x2="{W - 18}" y2="36" stroke="{P["border"]}" stroke-width="1"/>',
+        f'<text x="18" y="27" class="mono" font-size="11" font-weight="700" fill="{bar_col}" letter-spacing="0.1em">{esc(num)}</text>',
+        f'<text x="{W - 18}" y="27" text-anchor="end" class="mono" font-size="10.2" font-weight="700" fill="{status_col}" letter-spacing="0.08em">{esc(status)}</text>',
+        f'<line x1="18" y1="38" x2="{W - 18}" y2="38" stroke="{P["border"]}" stroke-width="1"/>',
         # Title + mini geometric icon box on right
-        f'<text x="18" y="64" class="sans" font-size="21" font-weight="800" fill="{P["text"]}" letter-spacing="0.01em">{esc(title)}</text>',
-        f'<text x="18" y="82" class="mono" font-size="9.5" fill="{P["muted"]}" letter-spacing="0.06em">{esc(subtitle)}</text>',
+        f'<text x="18" y="65" class="sans" font-size="21" font-weight="800" fill="{P["text"]}" letter-spacing="0.01em">{esc(title)}</text>',
+        f'<text x="18" y="84" class="mono" font-size="10.5" fill="{P["muted"]}" letter-spacing="0.05em">{esc(subtitle)}</text>',
         f'<rect x="{W - 92}" y="46" width="74" height="44" fill="{P["panel_alt"]}" stroke="{P["border"]}" stroke-width="1"/>',
         diagram,
     ]
@@ -429,8 +418,8 @@ def render_project_card(
         tw = max(42, len(tag) * 6.5 + 14)
         if tx + tw > W - 18:
             break
-        parts.append(f'<rect x="{tx}" y="{ty}" width="{tw:.1f}" height="21" fill="{P["panel_alt"]}" stroke="{P["border"]}" stroke-width="1"/>')
-        parts.append(f'<text x="{tx + tw / 2:.1f}" y="{ty + 14}" text-anchor="middle" class="mono" font-size="8.6" fill="{P["silver"]}">{esc(tag)}</text>')
+        parts.append(f'<rect x="{tx}" y="{ty}" width="{tw:.1f}" height="22" fill="{P["panel_alt"]}" stroke="{P["border"]}" stroke-width="1"/>')
+        parts.append(f'<text x="{tx + tw / 2:.1f}" y="{ty + 14.5}" text-anchor="middle" class="mono" font-size="9.5" fill="{P["silver"]}">{esc(tag)}</text>')
         tx += tw + 6
 
     return svg_wrap(W, H, f"{num} {title}", "\n".join(parts))
@@ -513,51 +502,6 @@ def render_project_cards(statuses: dict[str, tuple[str, bool]]) -> dict[str, str
             statuses["quantacraft"][1],
         ),
     }
-
-
-# ---------------------------------------------------------------------------
-# 6. Live Commit Receipt / Colophon Footer (receipt.svg)
-# ---------------------------------------------------------------------------
-
-def render_receipt(username: str, stats: dict[str, Any], meta: dict[str, Any]) -> str:
-    W, H = 1200, 128
-    sha = meta["latest_sha"]
-    seed = hashlib.sha256(f"{meta['latest_repo']}:{sha}:{meta['latest_date']}".encode("utf-8")).hexdigest()
-
-    parts = [
-        f'<rect x="0" y="0" width="{W}" height="{H}" fill="{P["panel"]}"/>',
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" fill="none" stroke="{P["border"]}" stroke-width="1"/>',
-        f'<rect x="0" y="0" width="4" height="{H}" fill="{P["accent"]}"/>',
-        # Dashed receipt top tear line
-        f'<line x1="22" y1="30" x2="{W - 22}" y2="30" stroke="{P["border_hi"]}" stroke-width="1" stroke-dasharray="4 4"/>',
-        f'<text x="24" y="20" class="mono" font-size="9" font-weight="700" fill="{P["muted"]}" letter-spacing="0.12em">DISPATCH RECEIPT  ·  {esc(username.upper())}</text>',
-        f'<text x="{W - 24}" y="20" text-anchor="end" class="mono" font-size="9" fill="{P["dim"]}" letter-spacing="0.08em">SHA {esc(sha.upper())}  ·  {esc(meta["latest_date"])}</text>',
-        # Middle commit summary
-        f'<text x="24" y="57" class="mono" font-size="9" fill="{P["dim"]}" letter-spacing="0.08em">LATEST REPO</text>',
-        f'<text x="24" y="76" class="sans" font-size="16" font-weight="800" fill="{P["text"]}">{esc(meta["latest_repo"])}</text>',
-        f'<text x="24" y="99" class="mono" font-size="10.5" fill="{P["ash"]}">“{esc(meta["latest_msg"])}”</text>',
-        # Middle numeric column
-        f'<line x1="650" y1="42" x2="650" y2="108" stroke="{P["border"]}" stroke-width="1"/>',
-        f'<text x="674" y="57" class="mono" font-size="9" fill="{P["dim"]}" letter-spacing="0.08em">CONTRIBUTIONS</text>',
-        f'<text x="674" y="79" class="sans" font-size="20" font-weight="800" fill="{P["text"]}">{stats["total"]:,}</text>',
-        f'<text x="674" y="99" class="mono" font-size="9" fill="{P["muted"]}">AUTO-REFRESH EVERY 6H</text>',
-        # Deterministic barcode derived from commit SHA
-        f'<line x1="875" y1="42" x2="875" y2="108" stroke="{P["border"]}" stroke-width="1"/>',
-    ]
-
-    bx = 898
-    bar_idx = 0
-    while bx < W - 30:
-        nibble = int(seed[bar_idx % len(seed)], 16)
-        bw = 1.6 if nibble < 5 else (3.0 if nibble < 11 else 4.6)
-        gap = 2.6 if nibble % 2 == 0 else 4.4
-        col = P["accent"] if (bar_idx == 14 or bar_idx == 31) else P["silver"]
-        parts.append(f'<rect x="{bx:.1f}" y="46" width="{bw:.1f}" height="46" fill="{col}"/>')
-        bx += bw + gap
-        bar_idx += 1
-
-    parts.append(f'<text x="898" y="104" class="mono" font-size="8.2" fill="{P["dim"]}" letter-spacing="0.16em">{esc(seed[:20].upper())}</text>')
-    return svg_wrap(W, H, "Live Commit Dispatch Receipt", "\n".join(parts))
 
 
 # ---------------------------------------------------------------------------
@@ -647,13 +591,11 @@ def main() -> None:
     files: dict[str, str] = {
         "banner.svg": render_banner(args.username, stats, meta),
         "stats.svg": render_stats_sheet(days, stats, meta),
-        "receipt.svg": render_receipt(args.username, stats, meta),
         "section-01.svg": render_section_header("01", "PROFILE", "BIO · LINKS"),
-        "section-02.svg": render_section_header("02", "TELEMETRY", "SELF-HOSTED · LIVE"),
+        "section-02.svg": render_section_header("02", "SELECTED WORK", "FEATURED SYSTEMS"),
         "section-03.svg": render_section_header("03", "STORM CITY", "FLAT VIEW · 3D · VISITOR CARS"),
-        "section-04.svg": render_section_header("04", "SELECTED WORK", "FEATURED SYSTEMS"),
+        "section-04.svg": render_section_header("04", "TELEMETRY", "SELF-HOSTED · LIVE"),
         "section-05.svg": render_section_header("05", "TECH STACK", "CORE · ML · WEB · OPS"),
-        "section-06.svg": render_section_header("06", "DISPATCH", "COMMIT RECEIPT · COLOPHON"),
     }
     files.update(render_project_cards(statuses))
 
