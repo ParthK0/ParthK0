@@ -139,7 +139,7 @@ def fetch_project_statuses(token: str | None, offline: bool = False) -> dict[str
     defaults = {
         "aetherface": ("STATUS N/A", False),
         "electiq": ("STATUS N/A", False),
-        "quantacraft": ("STATUS N/A", False),
+        "shree_krishna": ("STATUS N/A", False),
     }
     if offline:
         return defaults
@@ -176,7 +176,7 @@ def fetch_project_statuses(token: str | None, offline: bool = False) -> dict[str
     return {
         "aetherface": check_ci("ParthK0/FaceRecognitionJavaFX"),
         "electiq": check_ci("ParthK0/election"),
-        "quantacraft": check_site("https://quantacraft.vercel.app"),
+        "shree_krishna": check_site("https://s-hree-krishna-group.vercel.app"),
     }
 
 
@@ -445,14 +445,13 @@ def render_project_cards(statuses: dict[str, tuple[str, bool]]) -> dict[str, str
         f'<circle cx="328" cy="79" r="3.5" fill="{P["slate"]}"/>',
         f'<circle cx="350" cy="68" r="4" fill="{P["text"]}"/>',
     ])
-    diag_quant = "\n".join([
-        f'<rect x="303" y="73" width="6" height="10" fill="{P["slate"]}"/>',
-        f'<rect x="313" y="67" width="6" height="16" fill="{P["slate"]}"/>',
-        f'<rect x="323" y="70" width="6" height="13" fill="{P["ash"]}"/>',
-        f'<rect x="333" y="59" width="6" height="24" fill="{P["silver"]}"/>',
-        f'<rect x="343" y="63" width="6" height="20" fill="{P["ash"]}"/>',
-        f'<rect x="353" y="53" width="6" height="30" fill="{P["accent"]}"/>',
-        f'<polyline points="306,72 316,66 326,69 336,58 346,62 356,52" fill="none" stroke="{P["text"]}" stroke-width="1.1"/>',
+    diag_logistics = "\n".join([
+        f'<line x1="308" y1="74" x2="328" y2="62" stroke="{P["border_hi"]}" stroke-width="1.3"/>',
+        f'<line x1="328" y1="62" x2="350" y2="68" stroke="{P["accent"]}" stroke-width="1.5"/>',
+        f'<rect x="303" y="69" width="10" height="10" fill="{P["slate"]}"/>',
+        f'<rect x="323" y="57" width="10" height="10" fill="{P["silver"]}"/>',
+        f'<rect x="345" y="63" width="10" height="10" fill="{P["accent"]}"/>',
+        f'<line x1="303" y1="82" x2="355" y2="82" stroke="{P["border_hi"]}" stroke-width="1" stroke-dasharray="3 2"/>',
     ])
 
     return {
@@ -488,18 +487,18 @@ def render_project_cards(statuses: dict[str, tuple[str, bool]]) -> dict[str, str
         ),
         "project-03.svg": render_project_card(
             "03",
-            "QuantaCraft",
-            "QUANT RESEARCH PLATFORM",
+            "Shree Krishna",
+            "TRANSPORT & LOGISTICS PLATFORM",
             [
-                "Full-stack quantitative analytics built",
-                "with Next.js and TypeScript featuring",
-                "real-time charts and Vercel deployment.",
+                "Industrial logistics platform for Shree",
+                "Krishna Transport (Jaipur) using React 19,",
+                "Express TypeScript API, and Supabase.",
             ],
-            ["NEXT.JS", "TYPESCRIPT", "TAILWIND", "VERCEL"],
-            statuses["quantacraft"][0],
+            ["REACT 19", "TYPESCRIPT", "EXPRESS", "SUPABASE"],
+            statuses["shree_krishna"][0],
             False,
-            diag_quant,
-            statuses["quantacraft"][1],
+            diag_logistics,
+            statuses["shree_krishna"][1],
         ),
     }
 

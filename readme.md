@@ -77,20 +77,21 @@ Focused on taking ideas from prototype to deployment — from real-time facial r
   <a href="https://github.com/ParthK0/election" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/SOURCE-1C1830?style=flat-square&logo=github&logoColor=D8CCF5" alt="ElectIQ Source"/></a>
 </td>
 <td width="33.3%" align="center" valign="top">
-  <a href="https://github.com/ParthK0/Quantacraft" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-03.svg" width="100%" alt="03 QuantaCraft"/></a>
+  <a href="https://github.com/ParthK0/SHree-Krishna-group" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/ParthK0/ParthK0/output/project-03.svg" width="100%" alt="03 Shree Krishna Transport"/></a>
   <br/>
-  <a href="https://github.com/ParthK0/Quantacraft" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/SOURCE-1C1830?style=flat-square&logo=github&logoColor=D8CCF5" alt="QuantaCraft Source"/></a>&nbsp;
-  <a href="https://quantacraft.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LIVE-554780?style=flat-square&logo=vercel&logoColor=F0ABFC" alt="QuantaCraft Live"/></a>
+  <a href="https://github.com/ParthK0/SHree-Krishna-group" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/SOURCE-1C1830?style=flat-square&logo=github&logoColor=D8CCF5" alt="Shree Krishna Transport Source"/></a>&nbsp;
+  <a href="https://s-hree-krishna-group.vercel.app" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/LIVE-554780?style=flat-square&logo=vercel&logoColor=F0ABFC" alt="Shree Krishna Transport Live"/></a>
 </td>
 </tr>
 </table>
 
 <details>
-<summary><b>MORE PROJECTS &nbsp;—&nbsp; 4 ADDITIONAL REPOSITORIES</b></summary>
+<summary><b>MORE PROJECTS &nbsp;—&nbsp; 5 ADDITIONAL REPOSITORIES</b></summary>
 <br/>
 
 | Project | Summary | Stack |
 | :--- | :--- | :--- |
+| [**QuantaCraft**](https://github.com/ParthK0/Quantacraft) | Full-stack quantitative research and analytics platform | `Next.js` `TypeScript` `Vercel` |
 | [**Forged Tracker**](https://github.com/ParthK0/forged-tracker) | Productivity platform with PIN-auth, Zod validation, and 8 life-area categories | `Next.js` `SQLite` `Vercel` |
 | [**AlphaForge**](https://github.com/ParthK0/AlphaForge) | Python-based quantitative research and analysis toolkit | `Python` `NumPy` `Pandas` |
 | [**Ground Control**](https://github.com/ParthK0/Ground-control-) | Project quality tracking dashboard with glassmorphic UI | `TypeScript` `React` |
