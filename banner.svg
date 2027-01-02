@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176" role="img" aria-label="ParthK0 Profile Banner">
+<style>
+  .sans { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  @keyframes nameIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0px); }
+  }
+  .name-reveal { animation: nameIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+</style>
+<rect x="0" y="0" width="1200" height="176" rx="12" fill="#0D1117"/>
+<rect x="0.5" y="0.5" width="1199" height="175" rx="12" fill="none" stroke="#2E2845" stroke-width="1"/>
+<g class="name-reveal">
+  <text x="600" y="118" text-anchor="middle" class="sans" font-weight="900" font-size="96" fill="#ECEAF6" letter-spacing="0.03em">PARTH KHOWAL</text>
+</g>
+</svg>

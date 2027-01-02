@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="212" viewBox="0 0 384 212" role="img" aria-label="03 Shree Krishna">
+<style>
+  .sans { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
+<rect x="0" y="0" width="384" height="212" fill="#141122"/>
+<rect x="0.5" y="0.5" width="383" height="211" fill="none" stroke="#2E2845" stroke-width="1"/>
+<rect x="0" y="0" width="384" height="3" fill="#D8CCF5"/>
+<text x="18" y="27" class="mono" font-size="11" font-weight="700" fill="#D8CCF5" letter-spacing="0.1em">03</text>
+<text x="366" y="27" text-anchor="end" class="mono" font-size="10.2" font-weight="700" fill="#A8A2C0" letter-spacing="0.08em">LIVE 200</text>
+<line x1="18" y1="38" x2="366" y2="38" stroke="#2E2845" stroke-width="1"/>
+<text x="18" y="65" class="sans" font-size="21" font-weight="800" fill="#ECEAF6" letter-spacing="0.01em">Shree Krishna</text>
+<text x="18" y="84" class="mono" font-size="10.5" fill="#C2B9E3" letter-spacing="0.05em">TRANSPORT &amp; LOGISTICS PLATFORM</text>
+<rect x="292" y="46" width="74" height="44" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<line x1="308" y1="74" x2="328" y2="62" stroke="#554780" stroke-width="1.3"/>
+<line x1="328" y1="62" x2="350" y2="68" stroke="#F0ABFC" stroke-width="1.5"/>
+<rect x="303" y="69" width="10" height="10" fill="#554780"/>
+<rect x="323" y="57" width="10" height="10" fill="#D8CCF5"/>
+<rect x="345" y="63" width="10" height="10" fill="#F0ABFC"/>
+<line x1="303" y1="82" x2="355" y2="82" stroke="#554780" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="18" y="112" class="sans" font-size="11.6" fill="#A996DB">Shipped client logistics portal in Jaipur</text>
+<text x="18" y="130" class="sans" font-size="11.6" fill="#A996DB">with React 19 frontend, Express API,</text>
+<text x="18" y="148" class="sans" font-size="11.6" fill="#A996DB">and Supabase shipment tracking.</text>
+<rect x="18" y="172" width="66.0" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="51.0" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">REACT 19</text>
+<rect x="90.0" y="172" width="79.0" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="129.5" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">TYPESCRIPT</text>
+<rect x="175.0" y="172" width="59.5" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="204.8" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">EXPRESS</text>
+<rect x="240.5" y="172" width="66.0" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="273.5" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">SUPABASE</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="212" viewBox="0 0 384 212" role="img" aria-label="01 AetherFace">
+<style>
+  .sans { font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
+<rect x="0" y="0" width="384" height="212" fill="#141122"/>
+<rect x="0.5" y="0.5" width="383" height="211" fill="none" stroke="#2E2845" stroke-width="1"/>
+<rect x="0" y="0" width="384" height="3" fill="#D8CCF5"/>
+<text x="18" y="27" class="mono" font-size="11" font-weight="700" fill="#D8CCF5" letter-spacing="0.1em">01</text>
+<text x="366" y="27" text-anchor="end" class="mono" font-size="10.2" font-weight="700" fill="#A8A2C0" letter-spacing="0.08em">CI PASS</text>
+<line x1="18" y1="38" x2="366" y2="38" stroke="#2E2845" stroke-width="1"/>
+<text x="18" y="65" class="sans" font-size="21" font-weight="800" fill="#ECEAF6" letter-spacing="0.01em">AetherFace</text>
+<text x="18" y="84" class="mono" font-size="10.5" fill="#C2B9E3" letter-spacing="0.05em">SMART ATTENDANCE SYSTEM</text>
+<rect x="292" y="46" width="74" height="44" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<rect x="306" y="54" width="46" height="28" fill="none" stroke="#554780" stroke-width="1"/>
+<path d="M306,61 L306,54 L313,54 M345,54 L352,54 L352,61 M352,75 L352,82 L345,82 M313,82 L306,82 L306,75" fill="none" stroke="#D8CCF5" stroke-width="1.3"/>
+<circle cx="321" cy="65" r="2" fill="#ECEAF6"/>
+<circle cx="337" cy="65" r="2" fill="#ECEAF6"/>
+<line x1="322" y1="74" x2="336" y2="74" stroke="#A996DB" stroke-width="1.2"/>
+<circle cx="329" cy="69" r="1.4" fill="#F0ABFC"/>
+<text x="18" y="112" class="sans" font-size="11.6" fill="#A996DB">Built real-time DNN + FaceNet attendance</text>
+<text x="18" y="130" class="sans" font-size="11.6" fill="#A996DB">with WebRTC camera streaming, student</text>
+<text x="18" y="148" class="sans" font-size="11.6" fill="#A996DB">registration, and live session logs.</text>
+<rect x="18" y="172" width="42.0" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="39.0" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">JAVA</text>
+<rect x="66" y="172" width="53.0" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="92.5" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">OPENCV</text>
+<rect x="125.0" y="172" width="59.5" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="154.8" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">FACENET</text>
+<rect x="190.5" y="172" width="46.5" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="213.8" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">MYSQL</text>
+<rect x="243.0" y="172" width="53.0" height="22" fill="#1C1830" stroke="#2E2845" stroke-width="1"/>
+<text x="269.5" y="186.5" text-anchor="middle" class="mono" font-size="9.5" fill="#D8CCF5">WEBRTC</text>
+</svg>
